@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizTime - GAME+</title>
+    <link rel="stylesheet" href="quiztime.css">
+    <link rel="icon" href="https://i.ibb.co/V0xR3ZbJ/Logo-bis-me.png" type="image/png">
+</head>
+<body>
+
+    <header class="top-bar">
+        <a href="../../index.html" class="back-btn">⬅ Torna a GAME+</a>
+        <h1 class="game-title">⏱️ QuizTime</h1>
+        <div id="room-badge" class="room-badge hidden">Stanza: <strong id="display-room-code">----</strong></div>
+    </header>
+
+    <main class="container">
+
+        <!-- 1. SCHERMATA ACCESSO (NOME UTENTE) -->
+        <section id="screen-login" class="card">
+            <h2>Benvenuto in QuizTime!</h2>
+            <p class="subtitle">Scegli il tuo nome utente per iniziare a giocare in gruppo.</p>
+            
+            <div class="input-group">
+                <label for="username-input">Nome Utente</label>
+                <input type="text" id="username-input" placeholder="Es. Marco, Giulia..." maxlength="20">
+            </div>
+
+            <div class="action-buttons">
+                <button id="btn-go-create" class="btn btn-primary">➕ Crea una Stanza</button>
+                <div class="divider-or">OPPURE</div>
+                <div class="join-row">
+                    <input type="text" id="join-code-input" placeholder="Codice stanza (es. A1B2)" maxlength="6" style="text-transform: uppercase;">
+                    <button id="btn-join-room" class="btn btn-secondary">🚀 Entra</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CONFIGURAZIONE STANZA (HOST) -->
+        <section id="screen-create" class="card hidden">
+            <h2>Configura la Stanza</h2>
+
+            <!-- Scelta Modalità -->
+            <div class="section-block">
+                <h3>1. Scegli la Modalità</h3>
+                <div class="mode-grid">
+                    <label class="mode-card">
+                        <input type="radio" name="game-mode" value="normal" checked>
+                        <div class="mode-content">
+                            <span class="mode-icon">🧠</span>
+                            <strong>Normal</strong>
+                            <small>Tutti i giocatori rispondono a ogni domanda. Punti per chi indovina!</small>
+                        </div>
+                    </label>
+                    <label class="mode-card">
+                        <input type="radio" name="game-mode" value="speed">
+                        <div class="mode-content">
+                            <span class="mode-icon">⚡</span>
+                            <strong>Speed</strong>
+                            <small>Il primo che preme il pulsante si prenota per rispondere per primo!</small>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Scelta Domande -->
+            <div class="section-block">
+                <h3>2. Origine delle Domande</h3>
+                <div class="tabs">
+                    <button type="button" class="tab-btn active" data-tab="default">📚 Predefinite</button>
+                    <button type="button" class="tab-btn" data-tab="manual">✏️ Inserisci a mano</button>
+                    <button type="button" class="tab-btn" data-tab="json">📄 Importa JSON</button>
+                </div>
+
+                <!-- Tab Predefinite -->
+                <div id="tab-default" class="tab-panel active">
+                    <p class="info-text">Usa il nostro set di <strong>5 domande di cultura generale</strong> già pronte per giocare subito.</p>
+                </div>
+
+                <!-- Tab Manuale -->
+                <div id="tab-manual" class="tab-panel hidden">
+                    <div id="manual-questions-list"></div>
+                    <button type="button" id="btn-add-question" class="btn btn-outline">+ Aggiungi Domanda</button>
+                </div>
+
+                <!-- Tab JSON -->
+                <div id="tab-json" class="tab-panel hidden">
+                    <p class="info-text">Incolla un array JSON con le tue domande:</p>
+                    <textarea id="json-input" rows="8" placeholder='[
+  {
+    "question": "Qual è la capitale d’Italia?",
+    "options": ["Roma", "Milano", "Napoli", "Torino"],
+    "correct": 0
+  }
+]'></textarea>
+                    <small class="hint"><code>correct</code> è l'indice della risposta giusta (da 0 a 3).</small>
+                </div>
+            </div>
+
+            <div class="action-buttons row-between">
+                <button id="btn-back-login" class="btn btn-outline">Indietro</button>
+                <button id="btn-create-room" class="btn btn-primary">Crea Stanza e Genera Codice</button>
+            </div>
+        </section>
+
+        <!-- 3. LOBBY DI ATTESA -->
+        <section id="screen-lobby" class="card hidden">
+            <h2>Sala d'attesa</h2>
+            <p class="subtitle">Condividi il codice <strong id="lobby-code" class="highlight-code">----</strong> con i tuoi amici!</p>
+            <div class="mode-badge">Modalità: <span id="lobby-mode">Normal</span></div>
+
+            <h3>Giocatori connessi (<span id="player-count">0</span>)</h3>
+            <ul id="players-list" class="players-list"></ul>
+
+            <div id="host-controls" class="hidden">
+                <button id="btn-start-game" class="btn btn-success">▶️ Avvia la Partita</button>
+            </div>
+            <p id="guest-waiting-msg" class="info-text hidden">In attesa che l'host avvii la partita...</p>
+        </section>
+
+        <!-- 4. SCHERMATA DI GIOCO -->
+        <section id="screen-game" class="card hidden">
+            <div class="game-meta">
+                <span id="question-counter">Domanda 1 / 5</span>
+                <span id="game-mode-indicator" class="pill">Normal</span>
+            </div>
+
+            <h2 id="question-text" class="question-title">Caricamento domanda...</h2>
+
+            <!-- Pulsante Prenotazione (Solo Modalità Speed) -->
+            <div id="buzzer-container" class="hidden">
+                <button id="btn-buzz" class="buzzer-btn">🔔 PRENOTATI!</button>
+                <p id="buzzer-status" class="status-text"></p>
+            </div>
+
+            <!-- Opzioni di risposta -->
+            <div id="options-grid" class="options-grid"></div>
+
+            <!-- Feedback e Controlli Host -->
+            <div id="round-feedback" class="feedback-box hidden"></div>
+            <div id="host-next-container" class="hidden">
+                <button id="btn-next-question" class="btn btn-primary">Prossima Domanda ➡</button>
+            </div>
+        </section>
+
+        <!-- 5. CLASSIFICA FINALE -->
+        <section id="screen-results" class="card hidden">
+            <h2>🏆 Classifica Finale</h2>
+            <ul id="leaderboard-list" class="leaderboard-list"></ul>
+            <a href="../../index.html" class="btn btn-primary">Torna alla Dashboard</a>
+        </section>
+
+    </main>
+
+    <!-- Firebase (stessi script della root di GAME+) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script src="../../firebase-config.js"></script>
+    <script src="quiztime.js"></script>
+</body>
+</html>

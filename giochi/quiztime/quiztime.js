@@ -249,7 +249,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // --- 7. GESTIONE SCHERMATA DI GIOCO ---
+    // --- 7. CLASSIFICA LIVE ---
+    function getSortedPlayers(playersObj) {
+        return Object.entries(playersObj || {}).sort((a, b) => {
+            const scoreDiff = (b[1]?.score || 0) - (a[1]?.score || 0);
+            if (scoreDiff !== 0) return scoreDiff;
+            return (a[1]?.joinedAt || 0) - (b[1]?.joinedAt || 0);
+        });
+    }
+
+    function renderLiveLeaderboard(data) {
+        const list = document.getElementById('live-leaderboard-list');
+        if (!list) return;
+
+        const sorted = getSortedPlayers(data.players);
+        const answers = data.roundAnswers || {};
+
+        list.innerHTML = sorted.map(([name, info], i) => {
+            const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
+            const answeredBadge = answers[name] !== undefined ? ' ✓' : '';
+            const meClass = name === currentUser ? ' class="is-me"' : '';
+            return `<li${meClass}><span>${medal} ${name}${answeredBadge}</span><span>${info.score || 0} pt</span></li>`;
+        }).join('');
+    }
+
+    // --- 8. GESTIONE SCHERMATA DI GIOCO ---
     function renderGameScreen(data, roomRef) {
         showScreen('game');
 
@@ -346,6 +370,9 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             hostNext.classList.add('hidden');
         }
+
+        // Aggiorna classifica in tempo reale
+        renderLiveLeaderboard(data);
     }
 
     async function submitAnswer(selectedIdx, correctIdx, data, roomRef) {
@@ -378,15 +405,16 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- 8. CLASSIFICA FINALE ---
+    // --- 9. CLASSIFICA FINALE ---
     function renderResultsScreen(data) {
         showScreen('results');
         const list = document.getElementById('leaderboard-list');
-        const sorted = Object.entries(data.players || {}).sort((a, b) => b[1].score - a[1].score);
+        const sorted = getSortedPlayers(data.players);
 
         list.innerHTML = sorted.map(([name, info], i) => {
             const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `${i + 1}.`;
-            return `<li><span>${medal} ${name}</span><span>${info.score} pt</span></li>`;
+            const meClass = name === currentUser ? ' class="is-me"' : '';
+            return `<li${meClass}><span>${medal} ${name}</span><span>${info.score || 0} pt</span></li>`;
         }).join('');
     }
 });

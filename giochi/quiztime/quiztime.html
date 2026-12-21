@@ -21,7 +21,7 @@
         <section id="screen-login" class="card">
             <h2>Benvenuto in QuizTime!</h2>
             <p class="subtitle">Scegli il tuo nome utente per iniziare a giocare in gruppo.</p>
-            
+
             <div class="input-group">
                 <label for="username-input">Nome Utente</label>
                 <input type="text" id="username-input" placeholder="Es. Marco, Giulia..." maxlength="20">
@@ -31,7 +31,7 @@
                 <button id="btn-go-create" class="btn btn-primary">➕ Crea una Stanza</button>
                 <div class="divider-or">OPPURE</div>
                 <div class="join-row">
-                    <input type="text" id="join-code-input" placeholder="Codice stanza (es. A1B2)" maxlength="6" style="text-transform: uppercase;">
+                    <input type="text" id="join-code-input" placeholder="Codice stanza (es. Q1A2B)" maxlength="6" style="text-transform: uppercase;">
                     <button id="btn-join-room" class="btn btn-secondary">🚀 Entra</button>
                 </div>
             </div>
@@ -141,6 +141,12 @@
             <div id="round-feedback" class="feedback-box hidden"></div>
             <div id="host-next-container" class="hidden">
                 <button id="btn-next-question" class="btn btn-primary">Prossima Domanda ➡</button>
+            </div>
+
+            <!-- Classifica in tempo reale -->
+            <div id="live-leaderboard-box" class="live-leaderboard-box">
+                <h3>📊 Classifica Live</h3>
+                <ul id="live-leaderboard-list" class="leaderboard-list"></ul>
             </div>
         </section>
 

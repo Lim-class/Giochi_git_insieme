@@ -1,0 +1,3850 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.dist/
+  suggeriemnti.txt
+assets/
+  images/
+    agrigentopoly.png
+    tabellone.png
+  styles/
+    style.css
+js/
+  core/
+    globals.js
+    setup.js
+  data/
+    board-spaces.js
+    cards-db.js
+  economy/
+    auctions.js
+    management.js
+    utils.js
+  engine/
+    gameplay-actions.js
+    movement.js
+  multiplayer/
+    events.js
+    listener.js
+    setup.js
+    sync.js
+  ui/
+    board-ui.js
+    modal-ui.js
+agrigentopoly.html
+README.md
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path=".dist/suggeriemnti.txt">
+Si potrebebro ridurre del 30-50% 
+le letture con un ritardo nelle richeiste
+</file>
+
+<file path="assets/styles/style.css">
+.btn-home {
+    position: fixed; 
+    top: 15px;
+    left: 15px;
+    background-color: #e74c3c; 
+    color: #ffffff;
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    z-index: 2000; 
+}
+.btn-home:hover { background-color: #c0392b; transform: translateY(-1px); }
+.btn-home:active { transform: translateY(1px); }
+
+:root {
+    --board-bg: #e2f0e4;
+    --line-color: #2c3e50;
+    --card-bg: #ffffff;
+    --text-dark: #2c3e50;
+    --brown: #8b4513; --lightblue: #5dade2; --pink: #ec407a;
+    --orange: #f39c12; --red: #e74c3c; --yellow: #f1c40f;
+    --green: #27ae60; --purple: #8e44ad;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #1a252f;
+    color: #ecf0f1;
+    padding: 10px;
+    display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+}
+
+header { text-align: center; margin-bottom: 20px; }
+header h1 { font-size: 2.5rem; color: #e74c3c; text-transform: uppercase; text-shadow: 2px 2px 0px #fff, 4px 4px 0px #000; margin-bottom: 5px; }
+header p { font-size: 1rem; color: #bdc3c7; font-style: italic; }
+
+/* === MODALI CUSTOM DEL GIOCO === */
+.game-modal-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(15, 23, 30, 0.85);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 3000;
+    padding: 15px;
+    animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.game-modal-box {
+    background-color: #2c3e50;
+    border: 3px solid #f1c40f;
+    border-radius: 14px;
+    padding: 25px 22px;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+    text-align: center;
+    color: #ecf0f1;
+    animation: modalPopIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPopIn {
+    from { opacity: 0; transform: scale(0.9) translateY(15px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.game-modal-icon {
+    font-size: 2.6rem;
+    margin-bottom: 8px;
+}
+
+.game-modal-title {
+    font-size: 1.35rem;
+    color: #f1c40f;
+    margin-bottom: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.game-modal-body {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #ecf0f1;
+    margin-bottom: 20px;
+    white-space: pre-line;
+}
+
+.game-modal-input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 2px solid #34495e;
+    background-color: #1a252f;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    outline: none;
+}
+.game-modal-input:focus {
+    border-color: #f1c40f;
+}
+
+.game-modal-error {
+    color: #e74c3c;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-top: 8px;
+    min-height: 18px;
+}
+
+.game-modal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.game-modal-actions button {
+    flex: 1;
+    min-width: 110px;
+    padding: 11px 14px;
+    font-size: 0.95rem;
+    border-radius: 8px;
+}
+
+.btn-modal-primary { background-color: #27ae60 !important; }
+.btn-modal-secondary { background-color: #34495e !important; }
+.btn-modal-danger { background-color: #e74c3c !important; }
+.btn-modal-warning { background-color: #e67e22 !important; }
+.btn-modal-info { background-color: #2980b9 !important; }
+
+/* === CARTA CONTRATTO DETTAGLIATA (Click su Casella) === */
+.deed-card {
+    background-color: #ffffff;
+    color: #2c3e50;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #2c3e50;
+    text-align: left;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.deed-header {
+    padding: 14px 12px;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.45);
+}
+
+.deed-body {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+}
+
+.deed-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed #dcdde1;
+}
+.deed-row:last-child {
+    border-bottom: none;
+}
+.deed-row.highlight {
+    font-weight: bold;
+    color: #27ae60;
+    background-color: rgba(39, 174, 96, 0.08);
+    padding: 5px 6px;
+    border-radius: 4px;
+}
+
+.deed-footer-info {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 2px solid #ecf0f1;
+    font-size: 0.85rem;
+    color: #34495e;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* === LOG EVENTI MULTIPLAYER === */
+.game-log-list {
+    max-height: 155px;
+    overflow-y: auto;
+    background-color: #1a252f;
+    border-radius: 6px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: 1px solid #2c3e50;
+}
+
+.game-log-item {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    padding: 5px 8px;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border-left: 3px solid #3498db;
+    color: #ecf0f1;
+    text-align: left;
+}
+.game-log-item .log-time {
+    color: #95a5a6;
+    font-size: 0.7rem;
+    margin-right: 5px;
+}
+
+/* Lista proprietà nella modale di gestione */
+.prop-manager-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.prop-manager-item {
+    background-color: #1a252f;
+    border: 1px solid #34495e;
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.prop-manager-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.95rem;
+}
+
+.prop-color-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.prop-manager-meta {
+    font-size: 0.8rem;
+    color: #bdc3c7;
+}
+
+.prop-manager-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.prop-manager-btns button {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    flex: 1;
+    min-width: 85px;
+}
+
+/* Bottoni rapidi per le Aste */
+.quick-bid-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+}
+.quick-bid-row button {
+    padding: 8px 6px;
+    font-size: 0.85rem;
+    background-color: #2980b9;
+}
+
+/* === SCHERMATA SETUP WIZARD === */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(26, 37, 47, 0.95);
+    display: flex; justify-content: center; align-items: center; z-index: 1000;
+}
+.setup-box {
+    background-color: #2c3e50; 
+    padding: 30px 25px 25px 25px; 
+    border-radius: 12px; 
+    border: 3px solid #e74c3c; 
+    text-align: center; 
+    width: 90%; 
+    max-width: 450px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    max-height: 95vh;
+    overflow-y: auto;
+}
+.setup-box h2 { color: #f1c40f; margin-bottom: 10px; }
+
+.setup-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+    text-align: left;
+}
+.section-badge {
+    background-color: #e74c3c;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+.section-content { flex: 1; }
+.section-content h4 { color: #ecf0f1; font-size: 1.1rem; border-bottom: 1px solid #34495e; padding-bottom: 5px; }
+
+.add-player-form { display: flex; gap: 10px; }
+.add-player-form input, .add-player-form select { padding: 10px; border-radius: 5px; border: 1px solid #34495e; flex: 1; font-size: 0.9rem; background: #fff; color: #2c3e50; }
+
+.mode-cards { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+.mode-card {
+    background-color: #1a252f;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #34495e;
+}
+.mode-card h5 { font-size: 1rem; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+.mode-card p { font-size: 0.8rem; color: #bdc3c7; margin-bottom: 12px; line-height: 1.4; }
+
+#players-list-setup { list-style: none; text-align: left; margin-bottom: 15px; max-height: 120px; overflow-y: auto; }
+#players-list-setup li { background: #34495e; padding: 10px; margin-bottom: 5px; border-radius: 5px; font-weight: bold; border-left: 4px solid #f1c40f; }
+
+/* === UI MESSAGGI E TRANSIZIONI === */
+.setup-message {
+    padding: 12px; margin-bottom: 15px; border-radius: 5px; font-weight: bold; font-size: 0.95rem; text-align: left;
+    animation: fadeInSlide 0.3s ease forwards;
+}
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.setup-message.error { background-color: rgba(231, 76, 60, 0.15); color: #e74c3c; border: 1px solid #e74c3c; }
+.setup-message.success { background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; border: 1px solid #2ecc71; }
+
+.btn-icon { background-color: #34495e; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+.btn-icon:hover { background-color: #1a252f; }
+
+.fade-transition { transition: opacity 0.4s ease, visibility 0.4s ease; }
+.fade-out { opacity: 0 !important; visibility: hidden !important; }
+.hidden-start { opacity: 0; display: none; }
+.fade-in { opacity: 1 !important; display: block !important; }
+
+/* === BOTTONI IN GENERALE === */
+button { width: 100%; padding: 10px; font-size: 0.9rem; font-weight: bold; cursor: pointer; border-radius: 5px; border: none; color: white; background-color: #e74c3c; transition: all 0.2s; }
+button:disabled { background-color: #7f8c8d !important; cursor: not-allowed; opacity: 0.4 !important; }
+button:not(:disabled):hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+button.loading { position: relative; color: transparent !important; cursor: not-allowed; opacity: 0.8; }
+button.loading::after { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; border: 2px solid white; border-top-color: transparent; border-radius: 50%; transform: translate(-50%, -50%); animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+/* === FIX PANNELLO GIOCATORI === */
+.player-card {
+    display: flex; 
+    flex-wrap: wrap;            
+    justify-content: space-between; 
+    align-items: center;
+    gap: 6px;                   
+    background-color: #2c3e50; 
+    padding: 10px 14px; 
+    margin-bottom: 8px;
+    border-radius: 6px; 
+    border-left: 4px solid transparent; 
+    transition: all 0.3s;
+    line-height: 1.4;           
+}
+
+.player-card.active-turn { 
+    background-color: #f39c12; 
+    color: #fff; 
+    border-left-color: #fff; 
+    box-shadow: 0 0 10px rgba(243, 156, 18, 0.5); 
+}
+.player-card.active-turn span { color: #fff !important; }
+
+.player-card button {
+    flex-basis: 100%;           
+    margin-top: 6px; 
+    padding: 6px 10px;
+    font-size: 0.85rem;
+    background-color: #2980b9;  
+}
+
+/* === PEDINE (Tokens) === */
+.tokens-container { position: absolute; top: 20px; left: 0; width: 100%; display: flex; justify-content: center; gap: 2px; flex-wrap: wrap; pointer-events: none; }
+.token { font-size: 1.5rem; filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.8)); transition: all 0.4s ease-in-out; }
+
+/* === LAYOUT MOBILE E TABELLONE === */
+.main-container { display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 500px; }
+.board { display: flex; flex-direction: column; gap: 5px; background-color: transparent; border: none; box-shadow: none; }
+
+.space { 
+    border: 1px solid #bdc3c7; 
+    background-color: #ffffff; 
+    display: flex; 
+    flex-direction: row; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px; 
+    border-radius: 6px; 
+    color: var(--text-dark); 
+    position: relative; 
+    overflow: hidden; 
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.space:hover {
+    box-shadow: inset 0 0 0 2px #f1c40f;
+}
+
+.color-bar, .color-bar.top-side { width: 15px !important; height: 100% !important; position: absolute !important; left: 0 !important; top: 0 !important; border: none !important; order: 0 !important; }
+.name { font-size: 0.85rem; font-weight: 800; margin-left: 20px; text-transform: uppercase; text-align: left; flex: 1; }
+.price { font-size: 0.85rem; font-weight: bold; color: #27ae60; }
+.icon { font-size: 1.3rem; margin-right: 10px; }
+.center-board { background-color: #34495e; color: #fff; padding: 15px; border-radius: 6px; text-align: center; order: -1; margin-bottom: 10px; }
+.center-logo { display: block; max-width: 100%; max-height: 100%; object-fit: contain; margin: 0 auto; }
+
+.panel { background-color: #2c3e50; border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+.panel-section { background-color: #34495e; border-radius: 6px; padding: 12px; border-left: 5px solid #e74c3c; }
+.panel-section h3 { font-size: 1rem; margin-bottom: 8px; color: #f1c40f; }
+.dice-container { display: flex; justify-content: center; gap: 15px; margin: 10px 0; }
+.die { width: 50px; height: 50px; background-color: #fff; color: #000; border-radius: 8px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; font-weight: bold; }
+.card-display { min-height: 80px; background-color: #fff; color: #2c3e50; border-radius: 6px; padding: 10px; font-size: 0.9rem; text-align: center; font-weight: 600; }
+.card-display.a-sorte { border-color: #8e44ad; background-color: #f5eef8; border: 3px solid #8e44ad; }
+.card-type-label { font-size: 0.8rem; text-transform: uppercase; font-weight: bold; margin-bottom: 5px; }
+.special-badge { font-size: 0.6rem; background-color: #e67e22; color: #fff; padding: 2px 5px; border-radius: 3px; margin-left: 10px; }
+.corner { background-color: #f7f9f9 !important; text-align: center; justify-content: center; }
+.corner > div { display: inline-block; margin: 0 5px; }
+
+/* === MEDIA QUERY: DESKTOP (Griglia Responsive e Direzioni Tabellone) === */
+@media (min-width: 1150px) {
+    body { padding: 10px; height: 100vh; overflow: hidden; }
+    header { margin-bottom: 10px; }
+    header h1 { font-size: clamp(1.5rem, 3.5vh, 2.5rem); margin-bottom: 0; }
+    header p { display: none; } 
+
+    .main-container { display: flex; flex-direction: row; justify-content: center; align-items: stretch; gap: 20px; width: 100%; max-width: 100%; height: calc(100vh - 80px); }
+    .board { grid-template-columns: 1.5fr repeat(9, 1fr) 1.5fr; grid-template-rows: 1.5fr repeat(9, 1fr) 1.5fr; display: grid; background-color: var(--board-bg); border: 4px solid var(--line-color); border-radius: 8px; height: 100%; aspect-ratio: 1 / 1; max-width: calc(100vw - 400px); }
+    .panel { width: 350px; min-width: 350px; height: 100%; overflow-y: auto; }
+    .space { border: 1px solid #bdc3c7; border-radius: 0; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; padding: 2px; overflow: hidden; }
+
+    .tokens-container { top: 25%; } 
+    .token { font-size: clamp(0.8rem, 2vh, 1.5rem); filter: drop-shadow(1px 1px 1px rgba(0,0,0,0.8)); }
+    .corner > div { display: block; margin: 0; font-size: clamp(0.5rem, 1.5vh, 1.2rem) !important; }
+
+    .color-bar, .color-bar.top-side { 
+        width: 100% !important; 
+        height: 22% !important; 
+        position: static !important; 
+        border: none !important;
+    }
+
+    /* RIGA IN BASSO */
+    .board .space[style*="grid-row: 11;"] .color-bar,
+    .board .space[style*="grid-row: 11;"] .color-bar.top-side { 
+        order: -1 !important; 
+        border-bottom: 2px solid var(--line-color) !important; 
+    }
+    
+    /* RIGA IN ALTO */
+    .board .space[style*="grid-row: 1;"] .color-bar,
+    .board .space[style*="grid-row: 1;"] .color-bar.top-side { 
+        order: 2 !important; 
+        border-top: 2px solid var(--line-color) !important; 
+    }
+
+    /* COLONNA DI SINISTRA */
+    .board .space[style*="grid-column: 1;"] .color-bar { 
+        height: 100% !important; 
+        width: 22% !important; 
+        position: absolute !important; 
+        right: 0 !important; 
+        left: auto !important; 
+        top: 0 !important; 
+        border-left: 2px solid var(--line-color) !important; 
+    }
+    
+    .board .space[style*="grid-column: 1;"] .name, 
+    .board .space[style*="grid-column: 1;"] .price { 
+        margin: 0 !important; 
+        padding-right: 25% !important; 
+        padding-left: 4% !important;
+    }
+    
+    /* COLONNA DI DESTRA */
+    .board .space[style*="grid-column: 11;"] .color-bar { 
+        height: 100% !important; 
+        width: 22% !important; 
+        position: absolute !important; 
+        left: 0 !important; 
+        right: auto !important; 
+        top: 0 !important; 
+        border-right: 2px solid var(--line-color) !important; 
+    }
+    
+    .board .space[style*="grid-column: 11;"] .name, 
+    .board .space[style*="grid-column: 11;"] .price { 
+        margin: 0 !important; 
+        padding-left: 25% !important; 
+        padding-right: 4% !important;
+    }
+
+    /* TESTI */
+    .name { 
+        font-size: clamp(0.52rem, 1.1vh, 0.75rem); 
+        margin-left: 0; 
+        text-align: center; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;                   
+        margin-top: 2px; 
+        line-height: 1.15; 
+        overflow-wrap: break-word; 
+        word-break: normal;        
+        hyphens: none;             
+        width: 100%; 
+        box-sizing: border-box;
+    }
+    
+    .price { font-size: clamp(0.45rem, 1vh, 0.7rem); color: #7f8c8d; margin-bottom: 2px; }
+    .icon { margin-right: 0; font-size: clamp(0.7rem, 2vh, 1.5rem); }
+    .special-badge { margin-left: 0; display: block; margin-top: 2px; font-size: clamp(0.4rem, 0.8vh, 0.6rem); word-break: break-word; }
+
+    .center-board { grid-column: 2 / 11; grid-row: 2 / 11; background-color: var(--board-bg); order: unset; margin-bottom: 0; display: flex; justify-content: center; align-items: center; overflow: hidden; padding: 20px; }
+    .center-logo { display: block !important; max-width: 100% !important; max-height: 100% !important; object-fit: contain !important; transform: none !important; text-shadow: none !important; margin: 0 auto !important; }
+}
+</file>
+
+<file path="js/core/globals.js">
+// js/core/globals.js
+const SEAT_GRACE_MS = 60 * 1000;
+const ONLINE_ACTION_TIMEOUT_MS = 20 * 1000;
+
+let players = [];
+let currentPlayerIndex = 0;
+let diceRolled = false;
+let lastDiceRoll = 7; // Valore dell'ultimo lancio dei dadi (usato per le Utenze)
+
+// Variabili per il Multiplayer Online
+let roomId = null;
+let myPlayerId = null;
+let isOnline = false;
+
+// Variabili per Aste e Scambi (Trading)
+let auctionData = null;
+let tradeData = null;
+
+// Cronologia degli eventi in tempo reale
+let gameLogs = [];
+
+function getSeatDeadline(player) {
+    if (!player || !player.disconnectedAt) return 0;
+    return player.seatLockedUntil || (player.disconnectedAt + SEAT_GRACE_MS);
+}
+
+function isPlayerUnavailable(player) {
+    return !player || Boolean(player.isBankrupt) || Boolean(player.seatReleased);
+}
+
+function isSeatGraceExpired(player) {
+    if (!player || player.seatReleased) return true;
+    if (!player.disconnectedAt) return false;
+    return Date.now() > getSeatDeadline(player);
+}
+
+function addGameLog(message) {
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+    gameLogs.unshift({ time: timeStr, text: message });
+    if (gameLogs.length > 35) {
+        gameLogs.pop();
+    }
+    if (typeof renderGameLogs === 'function') {
+        renderGameLogs();
+    }
+}
+
+// Salva lo stato su Firebase (se online) o su localStorage (se offline)
+function saveGame() {
+    if (isOnline && roomId && typeof syncGameState === 'function') {
+        syncGameState();
+    } else if (!isOnline && players.length > 0) {
+        saveLocalGameState();
+    }
+}
+
+function saveLocalGameState() {
+    try {
+        const state = {
+            players: players,
+            currentPlayerIndex: currentPlayerIndex,
+            diceRolled: diceRolled,
+            lastDiceRoll: lastDiceRoll,
+            boardSpaces: boardSpaces,
+            gameLogs: gameLogs,
+            d1: document.getElementById('dice1') ? document.getElementById('dice1').textContent : '1',
+            d2: document.getElementById('dice2') ? document.getElementById('dice2').textContent : '1',
+            diceResultText: document.getElementById('dice-result') ? document.getElementById('dice-result').textContent : '',
+            btnRollVisible: document.getElementById('btn-roll') ? document.getElementById('btn-roll').style.display !== 'none' : true
+        };
+        localStorage.setItem('agrigentopoly_local_save', JSON.stringify(state));
+    } catch (e) {
+        console.error("Errore salvataggio locale:", e);
+    }
+}
+
+function clearAllSavedGames() {
+    localStorage.removeItem('agrigentopoly_local_save');
+    localStorage.removeItem('agrigentopoly_online_session');
+    sessionStorage.removeItem('agrigentopoly_roomId');
+    sessionStorage.removeItem('agrigentopoly_playerId');
+}
+
+async function resetAndReloadGame() {
+    const ok = await showGameConfirm(
+        "Abbandona Partita",
+        "Vuoi terminare la partita attuale e tornare alla schermata iniziale?",
+        "🚪",
+        "Sì, Esci",
+        "Continua a Giocare"
+    );
+    if (ok) {
+        clearAllSavedGames();
+        window.location.reload();
+    }
+}
+</file>
+
+<file path="js/core/setup.js">
+// 3-setup.js
+function addPlayer() {
+    const nameInput = document.getElementById('playerName');
+    const tokenSelect = document.getElementById('playerToken');
+    const name = nameInput.value.trim();
+    const token = tokenSelect.value;
+
+    if (name === '') { showGameAlert("Attenzione", "Inserisci un nome!", "⚠️"); return; }
+    if (players.length >= 6) { showGameAlert("Tavolo Pieno", "Massimo 6 giocatori!", "🚫"); return; }
+    if (players.some(p => p.token === token)) { showGameAlert("Pedina Occupata", "Questa pedina è già stata scelta!", "🎭"); return; }
+
+    players.push({
+        id: players.length,
+        name: name,
+        token: token,
+        position: 0,
+        money: 1500,
+        inJail: false,
+        jailTurns: 0,
+        isSkipped: false,
+        isBankrupt: false,
+        consecutiveDoubles: 0
+    });
+
+    const list = document.getElementById('players-list-setup');
+    const li = document.createElement('li');
+    li.textContent = `${token} ${name}`;
+    list.appendChild(li);
+
+    nameInput.value = '';
+    if (players.length >= 2) {
+        document.getElementById('btn-start').disabled = false;
+    }
+}
+
+function startGame() {
+    document.getElementById('setup-screen').style.display = 'none';
+    document.getElementById('game-ui').style.display = '';
+    addGameLog("🎲 Partita locale avviata!");
+    updatePlayersUI();
+    updateBoardTokens();
+    saveGame();
+}
+</file>
+
+<file path="js/data/board-spaces.js">
+// 2-database.js
+const boardSpaces = {
+    // LATO SINISTRO (Scendendo dal VIA verso il Parcheggio)
+    1: { name: "Porta di Ponte", price: 200, rent: [16, 80, 220, 600, 800, 1000], housePrice: 100, type: "property", group: "rosso", owner: null, houses: 0, mortgaged: false },
+    2: { name: "Via Atenea", price: 180, rent: [14, 70, 200, 550, 750, 950], housePrice: 100, type: "property", group: "rosso", owner: null, houses: 0, mortgaged: false },
+    4: { name: "Fiumenaro", price: 180, rent: [14, 70, 200, 550, 750, 950], housePrice: 100, type: "property", group: "rosso", owner: null, houses: 0, mortgaged: false },
+    5: { name: "Stazione Centrale", price: 200, rent: [25, 50, 100, 200], type: "transport", group: "stazioni", owner: null, mortgaged: false },
+    6: { name: "Spinasanta", price: 160, rent: [12, 60, 180, 500, 700, 900], housePrice: 100, type: "property", group: "arancione", owner: null, houses: 0, mortgaged: false },
+    7: { name: "La Loggia", price: 140, rent: [10, 50, 150, 450, 625, 750], housePrice: 100, type: "property", group: "arancione", owner: null, houses: 0, mortgaged: false },
+    8: { name: "ENOL Luce", price: 150, type: "utility", group: "utenze", owner: null, mortgaged: false },
+    9: { name: "Fontanelle", price: 140, rent: [10, 50, 150, 450, 625, 750], housePrice: 100, type: "property", group: "arancione", owner: null, houses: 0, mortgaged: false },
+
+    // LATO INFERIORE (Da sinistra verso destra, dal Parcheggio a Vai In Prigione)
+    11: { name: "Villaggio Peruzzo", price: 120, rent: [8, 40, 100, 300, 450, 600], housePrice: 50, type: "property", group: "azzurro", owner: null, houses: 0, mortgaged: false },
+    12: { name: "San Leone", price: 100, rent: [6, 30, 90, 270, 400, 550], housePrice: 50, type: "property", group: "azzurro", owner: null, houses: 0, mortgaged: false },
+    14: { name: "Maddalusa", price: 100, rent: [6, 30, 90, 270, 400, 550], housePrice: 50, type: "property", group: "azzurro", owner: null, houses: 0, mortgaged: false },
+    15: { name: "BuSSAIA", price: 200, rent: [25, 50, 100, 200], type: "transport", group: "stazioni", owner: null, mortgaged: false },
+    16: { name: "Pietro Grifo", price: 150, rent: [25, 50, 100], type: "special", group: "cultura", owner: null, mortgaged: false },
+    17: { name: "Monserrato", price: 60, rent: [4, 20, 60, 180, 320, 450], housePrice: 50, type: "property", group: "marrone", owner: null, houses: 0, mortgaged: false },
+    19: { name: "Villaseta", price: 60, rent: [2, 10, 30, 90, 160, 250], housePrice: 50, type: "property", group: "marrone", owner: null, houses: 0, mortgaged: false },
+
+    // LATO DESTRO (Salendo da Vai In Prigione verso la Prigione/Transito)
+    21: { name: "Rupe Atenea", price: 400, rent: [50, 200, 600, 1400, 1700, 2000], housePrice: 200, type: "property", group: "viola", owner: null, houses: 0, mortgaged: false },
+    22: { name: "Kolymbethra", price: 150, rent: [25, 50, 100], type: "special", group: "cultura", owner: null, mortgaged: false },
+    23: { name: "Viale Della Vittoria", price: 350, rent: [35, 175, 500, 1100, 1300, 1500], housePrice: 200, type: "property", group: "viola", owner: null, houses: 0, mortgaged: false },
+    24: { name: "Valle Templi", price: 200, rent: [50, 100, 200], type: "special", group: "cultura", owner: null, mortgaged: false },
+    25: { name: "Rotatoria degli Scrittori", price: 200, rent: [25, 50, 100, 200], type: "transport", group: "stazioni", owner: null, mortgaged: false },
+    26: { name: "Zingarello", price: 320, rent: [28, 150, 450, 1000, 1200, 1400], housePrice: 200, type: "property", group: "verde", owner: null, houses: 0, mortgaged: false },
+    27: { name: "Cannatello", price: 300, rent: [26, 130, 390, 900, 1100, 1275], housePrice: 200, type: "property", group: "verde", owner: null, houses: 0, mortgaged: false },
+    29: { name: "Villaggio Mosè", price: 300, rent: [26, 130, 390, 900, 1100, 1275], housePrice: 200, type: "property", group: "verde", owner: null, houses: 0, mortgaged: false },
+
+    // LATO SUPERIORE (Da destra verso sinistra, dalla Prigione tornando al VIA)
+    31: { name: "Contrada Caos", price: 280, rent: [24, 120, 360, 850, 1025, 1200], housePrice: 150, type: "property", group: "giallo", owner: null, houses: 0, mortgaged: false },
+    32: { name: "A.I.C.O.", price: 150, type: "utility", group: "utenze", owner: null, mortgaged: false },
+    33: { name: "Giardina Gallotti", price: 260, rent: [22, 110, 330, 800, 975, 1150], housePrice: 150, type: "property", group: "giallo", owner: null, houses: 0, mortgaged: false },
+    34: { name: "Montaperto", price: 260, rent: [22, 110, 330, 800, 975, 1150], housePrice: 150, type: "property", group: "giallo", owner: null, houses: 0, mortgaged: false },
+    35: { name: "Ponte Morandi", price: 200, rent: [25, 50, 100, 200], type: "transport", group: "stazioni", owner: null, mortgaged: false },
+    36: { name: "Duomo (Colle di Girgenti)", price: 240, rent: [20, 100, 300, 750, 925, 1100], housePrice: 150, type: "property", group: "rosa", owner: null, houses: 0, mortgaged: false },
+    37: { name: "San Michele", price: 220, rent: [18, 90, 250, 700, 875, 1050], housePrice: 150, type: "property", group: "rosa", owner: null, houses: 0, mortgaged: false },
+    39: { name: "Rabato", price: 220, rent: [18, 90, 250, 700, 875, 1050], housePrice: 150, type: "property", group: "rosa", owner: null, houses: 0, mortgaged: false }
+};
+</file>
+
+<file path="js/data/cards-db.js">
+// cards-db.js
+
+// Database centralizzato delle carte di Agrigentopoly - Unico mazzo "A Sorte"
+const carteSorte = [
+    // --- CARTE POSITIVE ---
+    { text: "È la domenica di San Calogero! Porti a spalla il Santo, i fedeli ti lanciano i motti di pane benedetto. La devozione ti premia: Ritira 50 €.", value: 50 },
+    { text: "Hai vinto il primo premio per la migliore 'Arancina Rotonda della Città'. Incassa 100 €.", value: 100 },
+    { text: "Ottimo raccolto di mandorle nei tuoi terreni a Giardina Gallotti. Vendi tutto in occasione della Sagra: guadagni 150 €.", value: 150 },
+    { text: "Trovi parcheggio al primo colpo a San Leone la domenica sera di Ferragosto. È un vero miracolo: ritira 100 € dalla cassa comune.", value: 100 },
+    { text: "Hai ripulito volontariamente un tratto di spiaggia a Maddalusa. Il Comune ti premia per l'enorme senso civico: ritira 50 €.", value: 50 },
+    { text: "Hai affittato con successo la tua casa vacanze a San Leone per tutta la stagione estiva. Incassa 200 €.", value: 200 },
+    { text: "Rimborso inaspettato dopo un ricalcolo sulle bollette idriche A.I.C.O.! Ritira 20 €.", value: 20 },
+    { text: "Vinci l'agguerritissimo torneo di briscola al bar in piazza. La folla esulta: incassa 100 €.", value: 100 },
+    { text: "Trovi un acquirente disposto a pagare a peso d'oro il tuo olio d'oliva extravergine appena franto. Incassa 150 €.", value: 150 },
+    { text: "Partecipi come comparsa in un famoso spot girato alla Scala dei Turchi. La produzione ti paga 100 €.", value: 100 },
+    { text: "Vinci il concorso fotografico della Valle dei Templi illuminata di notte. Ritira 80 €.", value: 80 },
+    
+    // --- CARTE NEGATIVE E IMPREVISTI ---
+    { text: "Hai osato ordinare un 'arancino a punta' in un bar del centro. Il cameriere ti guarda malissimo e ti applica il supplemento offesa: Paga 50 €.", cost: 50 },
+    { text: "Turnazione idrica saltata a Fontanelle! Devi chiamare d'urgenza un'autobotte privata. Paga 80 €.", cost: 80 },
+    { text: "Ti sei avventurato sulla Rupe Atenea con le infradito e sei scivolato in malo modo. Paga 30 € di ticket sanitari.", cost: 30 },
+    { text: "Autovelox piazzato a tradimento sul ponte Morandi! Andavi un po' troppo veloce. Paga 100 € di multa.", cost: 100 },
+    { text: "Ti sei dimenticato di pagare la TARI al Comune entro la scadenza. Paga 50 € di mora.", cost: 50 },
+    { text: "Crollo improvviso di un cornicione nel tuo stabile in centro storico. Paghi i lavori di messa in sicurezza urgenti: 150 €.", cost: 150 },
+    { text: "Lavori interminabili sulla SS640 (Strada degli Scrittori). Prendi in pieno una buca e fori una gomma. Paga 100 € dal gommista.", cost: 100 },
+    { text: "Hai lasciato l'auto in doppia fila in Via Atenea giusto il tempo di un caffè. I Vigili non perdonano, rimozione forzata: paga 80 €.", cost: 80 },
+    { text: "Cenone di pesce a San Leone sfuggito totalmente di mano. Il conto è salatissimo: paga 120 €.", cost: 120 },
+    
+    // --- CARTE AZIONE (Spostamenti, Salti, Prigione) ---
+    { text: "Rimani completamente bloccato nel traffico della Rotatoria degli Scrittori all'ora di punta. Sei in ritardo, perdi un turno!", cost: 0, action: "skip" },
+    { text: "Multa grave per divieto di sosta al Quadrivio Spinasanta. Vai direttamente in Prigione (ex Carcere di San Vito) senza passare dal VIA.", cost: 0, action: "jail" },
+    { text: "Scirocco record a 45 gradi! Scappa subito dall'afa della spiaggia di Cannatello e rifugiati all'ombra. Avanza fino a Porta di Ponte.", cost: 0, action: "jump", target: 1 },
+    { text: "Ti sei perso passeggiando al tramonto nella Valle dei Templi e ti ritrovi all'ingresso principale. Vai direttamente al VIA (e ritira 200 €).", cost: 0, action: "jump", target: 0 }
+];
+</file>
+
+<file path="js/economy/auctions.js">
+// 7b-economy-auctions.js
+
+async function startPlayerAuction(sellerIndex, position) {
+    let space = boardSpaces[position];
+    let seller = players[sellerIndex];
+
+    if (space.houses > 0) {
+        await showGameAlert("Terreno Edificato", "Non puoi mettere all'asta un terreno edificato! Vendi prima tutte le case/alberghi.", "⚠️");
+        return;
+    }
+
+    let activeBidders = players.filter(p => !p.isBankrupt && p.id !== sellerIndex);
+
+    if (activeBidders.length === 0) {
+        await showGameAlert("Nessun Acquirente", "Non ci sono altri giocatori attivi per l'asta.", "🚫");
+        return;
+    }
+
+    let basePriceInput = await showGamePrompt(
+        `Asta Privata: ${space.name}`,
+        "A che prezzo base (in €) vuoi far partire l'asta?",
+        {
+            icon: "🔨",
+            inputType: "number",
+            defaultValue: Math.floor(space.price / 2),
+            confirmText: "Avvia Asta",
+            validate: (val) => {
+                const n = parseInt(val);
+                if (isNaN(n) || n < 0) return "Inserisci un importo valido (maggiore o uguale a 0).";
+                return null;
+            }
+        }
+    );
+
+    if (basePriceInput === null) return; 
+    let currentBid = parseInt(basePriceInput);
+
+    // --- LOGICA ONLINE: INIZIALIZZA ASTA LUNGA A TURNI ---
+    if (isOnline) {
+        if (auctionData !== null) {
+            await showGameAlert("Asta Occupata", "C'è già un'asta in corso sul server. Attendi.", "⏳");
+            return;
+        }
+        
+        auctionData = {
+            status: "active",
+            type: "player",
+            sellerId: sellerIndex,
+            propertyPos: position,
+            currentBid: currentBid,
+            highestBidder: null,
+            activeBidders: activeBidders.map(p => p.id),
+            turnIndex: 0,
+            consecutivePasses: 0, 
+            winnerId: null,
+            finalPrice: 0
+        };
+
+        await showGameAlert("Asta Avviata!", `🔨 Asta iniziata! Il sistema chiederà le offerte a turno. Se nessuno rilancia dopo di te, vinci.`, "🔨");
+        saveGame();
+        return;
+    }
+
+    // --- LOGICA OFFLINE: CICLO LUNGO ---
+    let highestBidder = null;
+    let consecutivePasses = 0;
+    let turnIndex = 0;
+    
+    await showGameAlert("Asta Privata!", `🔨 INIZIA L'ASTA DI ${seller.name} PER: ${space.name}! (Base: ${currentBid} €)`, "🔨");
+
+    while (true) {
+        let bidder = activeBidders[turnIndex];
+        let highestBidderName = highestBidder ? highestBidder.name : "Nessuno";
+
+        let choice = await showAuctionModal(space.name, currentBid, highestBidderName, bidder.name, bidder.money);
+        
+        if (choice.action === 'quit') {
+            await showGameAlert("Ritirato", `${bidder.name} si ritira definitivamente dall'asta!`, "🚪");
+            activeBidders.splice(turnIndex, 1);
+            if (turnIndex >= activeBidders.length && activeBidders.length > 0) {
+                 turnIndex = 0;
+            }
+        } else if (choice.action === 'pass') {
+            consecutivePasses++;
+            turnIndex = (turnIndex + 1) % activeBidders.length;
+        } else if (choice.action === 'bid') {
+            currentBid = choice.amount;
+            highestBidder = bidder;
+            consecutivePasses = 0; 
+            turnIndex = (turnIndex + 1) % activeBidders.length;
+        }
+
+        if (activeBidders.length === 0) break;
+        if (activeBidders.length === 1 && highestBidder !== null) break;
+        if (highestBidder === null && consecutivePasses >= activeBidders.length) break; 
+        if (highestBidder !== null && consecutivePasses >= activeBidders.length - 1) break; 
+    }
+
+    if (highestBidder) {
+        highestBidder.money -= currentBid; 
+        seller.money += currentBid;
+        space.owner = highestBidder.id;
+        await showGameAlert("AGGIUDICATO! 🎉", `${highestBidder.name} compra ${space.name} da ${seller.name} per ${currentBid} €!`, "🏆");
+        updatePlayersUI(); updateSpaceVisuals(position);
+    } else {
+        await showGameAlert("Asta Deserta", `Nessuno ha fatto offerte valide. ${space.name} resta a ${seller.name}.`, "🛑");
+    }
+    saveGame();
+}
+
+async function startAuction(position) {
+    let space = boardSpaces[position];
+    let currentBid = 10;
+    let activeBidders = players.filter(p => !p.isBankrupt);
+
+    // --- LOGICA ONLINE: INIZIALIZZA ASTA LUNGA (BANCA) ---
+    if (isOnline) {
+        if (auctionData !== null) {
+            await showGameAlert("Asta in Corso", "Asta già attiva. Attendi...", "⏳");
+            return;
+        }
+
+        auctionData = {
+            status: "active",
+            type: "bank",
+            sellerId: null,
+            propertyPos: position,
+            currentBid: 10,
+            highestBidder: null,
+            activeBidders: activeBidders.map(p => p.id),
+            turnIndex: 0,
+            consecutivePasses: 0,
+            winnerId: null,
+            finalPrice: 0
+        };
+
+        await showGameAlert("Asta della Banca!", `🔨 La Banca mette all'Asta ${space.name}! (Base: 10 €). Il sistema gestirà i turni continui.`, "🔨");
+        saveGame();
+        return;
+    }
+
+    // --- LOGICA OFFLINE: CICLO LUNGO (BANCA) ---
+    let highestBidder = null;
+    let consecutivePasses = 0;
+    let turnIndex = 0;
+    await showGameAlert("Asta della Banca!", `🔨 INIZIA L'ASTA PER: ${space.name}! (Base: 10 €)`, "🔨");
+
+    while (true) {
+        let bidder = activeBidders[turnIndex];
+        let highestBidderName = highestBidder ? highestBidder.name : "Nessuno";
+
+        let choice = await showAuctionModal(space.name, currentBid, highestBidderName, bidder.name, bidder.money);
+        
+        if (choice.action === 'quit') {
+            await showGameAlert("Ritirato", `${bidder.name} si ritira dall'asta!`, "🚪");
+            activeBidders.splice(turnIndex, 1);
+            if (turnIndex >= activeBidders.length && activeBidders.length > 0) turnIndex = 0;
+        } else if (choice.action === 'pass') {
+            consecutivePasses++;
+            turnIndex = (turnIndex + 1) % activeBidders.length;
+        } else if (choice.action === 'bid') {
+            currentBid = choice.amount; 
+            highestBidder = bidder;
+            consecutivePasses = 0;
+            turnIndex = (turnIndex + 1) % activeBidders.length;
+        }
+
+        if (activeBidders.length === 0) break;
+        if (activeBidders.length === 1 && highestBidder !== null) break;
+        if (highestBidder === null && consecutivePasses >= activeBidders.length) break;
+        if (highestBidder !== null && consecutivePasses >= activeBidders.length - 1) break;
+    }
+
+    if (highestBidder) {
+        highestBidder.money -= currentBid; space.owner = highestBidder.id;
+        await showGameAlert("AGGIUDICATO! 🎉", `${highestBidder.name} compra ${space.name} per ${currentBid} €!`, "🏆");
+        updatePlayersUI(); updateSpaceVisuals(position);
+    } else {
+        await showGameAlert("Asta Deserta", "Nessuno ha fatto offerte. Il terreno resta alla Banca.", "🏛️");
+    }
+    saveGame();
+}
+</file>
+
+<file path="js/economy/management.js">
+// 7a-economy-management.js
+
+async function manageProperties(playerIndex) {
+    if (isOnline && playerIndex !== myPlayerId) {
+        await showGameAlert("Accesso Negato", "Non puoi gestire i beni degli altri giocatori!", "🚫");
+        return;
+    }
+
+    await showPropertyManagerModal(playerIndex);
+}
+
+async function toggleMortgage(playerIndex, position) {
+    let space = boardSpaces[position];
+    if (space.houses > 0) {
+        await showGameAlert("Operazione Impossibile", "Non puoi ipotecare un terreno edificato! Vendi prima tutte le case.", "⚠️");
+        return;
+    }
+
+    if (!space.mortgaged) {
+        let mortgageValue = space.price / 2;
+        space.mortgaged = true;
+        changeMoney(playerIndex, mortgageValue);
+        addGameLog(`🔒 ${players[playerIndex].name} ipoteca ${space.name} (+${mortgageValue} €).`);
+        await showGameAlert("Terreno Ipotecato", `Hai ipotecato ${space.name}. La Banca ti eroga ${mortgageValue} €.`, "🔒");
+    } else {
+        let unmortgageCost = Math.round((space.price / 2) * 1.1); 
+        if (players[playerIndex].money >= unmortgageCost) {
+            space.mortgaged = false;
+            changeMoney(playerIndex, -unmortgageCost);
+            addGameLog(`🔓 ${players[playerIndex].name} riscatta ${space.name} (-${unmortgageCost} €).`);
+            await showGameAlert("Terreno Riscattato", `Hai riscattato ${space.name} pagando ${unmortgageCost} € (inclusi interessi).`, "🔓");
+        } else {
+            await showGameAlert("Fondi Insufficienti", `Fondi insufficienti per riscattare. Ti servono ${unmortgageCost} €.`, "💸");
+        }
+    }
+    updateSpaceVisuals(position);
+    saveGame();
+}
+
+async function sellHouse(playerIndex, position) {
+    let space = boardSpaces[position];
+    if (space.type !== "property" || space.houses === 0) {
+        await showGameAlert("Nessuna Casa", "Non ci sono case da vendere su questa proprietà.", "ℹ️");
+        return;
+    }
+    if (!canSellUniformly(space.group, space.houses)) {
+        await showGameAlert("Vendita non uniforme", "Devi prima vendere le case dai terreni dello stesso colore che ne hanno di più!", "⚖️");
+        return;
+    }
+    let refund = space.housePrice / 2;
+    space.houses--;
+    changeMoney(playerIndex, refund);
+    addGameLog(`🏚️ ${players[playerIndex].name} vende una casa su ${space.name} (+${refund} €).`);
+    await showGameAlert("Immobile Venduto", `Hai venduto un immobile su ${space.name}. Recuperi ${refund} €.`, "🏚️");
+    updateSpaceVisuals(position);
+    saveGame();
+}
+</file>
+
+<file path="js/economy/utils.js">
+// 7c-economy-utils.js
+
+function ownsColorSet(playerIndex, groupName) {
+    let spacesInGroup = Object.values(boardSpaces).filter(s => s.group === groupName);
+    return spacesInGroup.every(s => s.owner === playerIndex);
+}
+
+function canBuildUniformly(groupName, currentHouses) {
+    let spacesInGroup = Object.values(boardSpaces).filter(s => s.group === groupName);
+    return spacesInGroup.every(s => s.houses >= currentHouses);
+}
+
+function canSellUniformly(groupName, currentHouses) {
+    let spacesInGroup = Object.values(boardSpaces).filter(s => s.group === groupName);
+    return spacesInGroup.every(s => s.houses <= currentHouses);
+}
+
+function calculateRent(position) {
+    let space = boardSpaces[position];
+    if (space.mortgaged) return 0; 
+    
+    if (space.type === "property") {
+        let rent = space.rent[space.houses];
+        if (space.houses === 0 && ownsColorSet(space.owner, space.group)) rent *= 2;
+        return rent;
+    }
+    if (space.type === "transport" || space.type === "special") {
+        let count = Object.values(boardSpaces).filter(s => s.type === space.type && s.owner === space.owner).length;
+        const idx = Math.min(count - 1, space.rent.length - 1);
+        return space.rent[idx] || space.rent[0];
+    }
+    if (space.type === "utility") {
+        let count = Object.values(boardSpaces).filter(s => s.type === "utility" && s.owner === space.owner).length;
+        const diceTotal = lastDiceRoll || 7;
+        const multiplier = count >= 2 ? 10 : 4;
+        return diceTotal * multiplier;
+    }
+    return 0;
+}
+
+async function handleBankruptcy(playerIndex, creditorIndex) {
+    let player = players[playerIndex];
+    player.isBankrupt = true; player.money = 0;
+    
+    let transferredProps = [];
+
+    Object.keys(boardSpaces).forEach(pos => {
+        let space = boardSpaces[pos];
+        if (space.owner === playerIndex) {
+            space.houses = 0;
+            if (creditorIndex !== null && creditorIndex !== undefined) {
+                space.owner = creditorIndex;
+                transferredProps.push(space.name);
+            } else {
+                space.owner = null; space.mortgaged = false;
+                transferredProps.push(space.name);
+            }
+        }
+    });
+
+    let detailMsg = `${player.name} è in BANCAROTTA e viene eliminato dal gioco!`;
+    if (transferredProps.length > 0) {
+        if (creditorIndex !== null && creditorIndex !== undefined) {
+            detailMsg += `\n\n🏰 Le sue proprietà (${transferredProps.join(', ')}) passano a ${players[creditorIndex].name}!`;
+        } else {
+            detailMsg += `\n\n🏢 Le sue proprietà (${transferredProps.join(', ')}) tornano alla Banca!`;
+        }
+    }
+    
+    addGameLog(`💀 ${player.name} va in BANCAROTTA!`);
+    await showGameAlert("❌ BANCAROTTA!", detailMsg, "💀");
+    updateBoardTokens();
+    Object.keys(boardSpaces).forEach(pos => updateSpaceVisuals(pos));
+    updatePlayersUI();
+    saveGame();
+}
+</file>
+
+<file path="js/engine/gameplay-actions.js">
+// 6-gameplay-actions.js
+
+async function drawCard() {
+    const cardBox = document.getElementById('card-box');
+    cardBox.className = "card-display a-sorte"; 
+    let player = players[currentPlayerIndex];
+    
+    const randIdx = Math.floor(Math.random() * carteSorte.length);
+    const card = carteSorte[randIdx];
+    
+    cardBox.innerHTML = `<div class="card-type-label" style="color:#8e44ad">🃏 A Sorte</div><div>"${card.text}"</div>`;
+    addGameLog(`🃏 ${player.name} pesca A Sorte: "${card.text}"`);
+    await showGameAlert("🃏 Carta A Sorte", card.text, "🃏");
+    
+    if (card.value && card.value > 0) {
+        changeMoney(currentPlayerIndex, card.value);
+    }
+    
+    let cost = card.cost || 0;
+    if (cost > 0) {
+        if (player.money < cost) {
+            if (!isOnline || currentPlayerIndex === myPlayerId) {
+                await showGameAlert("🚨 DEFAULT Imminente!", "Non hai fondi sufficienti per pagare l'imprevisto. Vendi case o ipoteca terreni!", "⚠️");
+                await manageProperties(currentPlayerIndex);
+            }
+            if (player.money < cost) {
+                await handleBankruptcy(currentPlayerIndex, null);
+            } else {
+                changeMoney(currentPlayerIndex, -cost);
+            }
+        } else {
+            changeMoney(currentPlayerIndex, -cost);
+        }
+    } 
+    
+    if (card.action === "skip") {
+        player.isSkipped = true;
+        saveGame();
+    } else if (card.action === "jail") {
+        await sendToJail(currentPlayerIndex);
+    } else if (card.action === "jump") {
+        await jumpToSpace(currentPlayerIndex, card.target, true); 
+    }
+}
+
+async function handleSpaceAction(playerIndex, position) {
+    let player = players[playerIndex];
+    if (player.isBankrupt) return;
+    
+    if ([3, 13, 18, 28, 38].includes(position)) { 
+        await drawCard(); 
+        return; 
+    } 
+    
+    if (position === 20) { await sendToJail(playerIndex); return; }           
+    
+    let space = boardSpaces[position];
+    if (space) {
+        if (space.owner === null) {
+            if (isOnline && playerIndex !== myPlayerId) return;
+
+            if (player.money >= space.price) {
+                const wantsToBuy = await showGameConfirm(
+                    "Proprietà Disponibile! 🏛️",
+                    `${player.name}, vuoi acquistare ${space.name} per ${space.price} €?\n(Se rifiuti, andrà all'ASTA)`,
+                    "🏷️",
+                    `Compra (${space.price} €)`,
+                    "Manda all'Asta"
+                );
+
+                if (wantsToBuy) {
+                    if (isOnline && typeof executeAtomicPropertyPurchase === 'function') {
+                        await executeAtomicPropertyPurchase(playerIndex, position);
+                    } else {
+                        player.money -= space.price;
+                        space.owner = playerIndex;
+                        addGameLog(`🏷️ ${player.name} acquista ${space.name} per ${space.price} €.`);
+                        updatePlayersUI();
+                        updateSpaceVisuals(position);
+                        saveGame();
+                    }
+                    await showGameAlert("Acquisto Completato!", `Hai acquistato ${space.name} per ${space.price} €.`, "🎉");
+                } else {
+                    addGameLog(`🔨 ${player.name} rifiuta ${space.name}: parte l'asta!`);
+                    await startAuction(position);
+                }
+            } else {
+                addGameLog(`🔨 ${player.name} non ha fondi per ${space.name}: parte l'asta!`);
+                await showGameAlert("Fondi Insufficienti", `${space.name} costa ${space.price} €, ma hai solo ${player.money} €. Si va all'ASTA!`, "🔨");
+                await startAuction(position);
+            }
+        } else if (space.owner !== playerIndex) {
+            let rentAmount = calculateRent(position);
+            if (rentAmount > 0) { 
+                let owner = players[space.owner];
+                if (player.money < rentAmount) {
+                    if (!isOnline || playerIndex === myPlayerId) {
+                        await showGameAlert("🚨 DEFAULT!", `${player.name} non può pagare ${rentAmount} € a ${owner.name}! Gestisci le tue proprietà per racimolare denaro.`, "⚠️");
+                        await manageProperties(playerIndex);
+                    }
+                    if (player.money < rentAmount) {
+                        await handleBankruptcy(playerIndex, space.owner);
+                    } else {
+                        await transferRentPayment(playerIndex, space.owner, rentAmount, space.name);
+                        await showGameAlert("Affitto Pagato", `Casella di ${owner.name}! ${player.name} paga ${rentAmount} €.`, "💸");
+                    }
+                } else {
+                    await transferRentPayment(playerIndex, space.owner, rentAmount, space.name);
+                    await showGameAlert("Affitto Pagato", `Casella di ${owner.name}! ${player.name} paga ${rentAmount} €.`, "💸");
+                }
+            } else {
+                addGameLog(`🔒 ${player.name} passa su ${space.name} (ipotecata): nessun affitto.`);
+                await showGameAlert("Proprietà Ipotecata", `Casella di ${players[space.owner].name}, ma è IPOTECATA. Non paghi nulla!`, "🔒");
+            }
+        } else {
+            if (isOnline && playerIndex !== myPlayerId) return;
+
+            if (space.type === "property") {
+                if (!ownsColorSet(playerIndex, space.group)) {
+                    await showGameAlert("Set Incompleto", `Non puoi costruire finché non possiedi tutti i terreni del gruppo ${space.group.toUpperCase()}!`, "🏗️");
+                    return;
+                }
+                if (!canBuildUniformly(space.group, space.houses)) {
+                    await showGameAlert("Costruzione non uniforme", "Pareggia prima le case sugli altri terreni dello stesso colore!", "⚖️");
+                    return;
+                }
+                if (space.houses < 5) {
+                    let houseLabel = space.houses === 4 ? "un ALBERGO 🏨" : `la casa numero ${space.houses + 1} 🏠`;
+                    if (player.money >= space.housePrice) {
+                        const wantsToBuild = await showGameConfirm(
+                            "Edificazione 🏠",
+                            `Vuoi costruire ${houseLabel} su ${space.name} per ${space.housePrice} €?`,
+                            "🏗️",
+                            `Costruisci (${space.housePrice} €)`,
+                            "Non ora"
+                        );
+                        if (wantsToBuild) {
+                            await buildHouseOnSpace(playerIndex, position);
+                        }
+                    } else {
+                        await showGameAlert("Fondi Insufficienti", `Ti servono ${space.housePrice} € per costruire su ${space.name}.`, "💸");
+                    }
+                } else {
+                    await showGameAlert("Livello Massimo", `Hai già un Albergo su ${space.name}!`, "🏨");
+                }
+            }
+        }
+    }
+}
+
+async function buildHouseOnSpace(playerIndex, position) {
+    const player = players[playerIndex];
+    const space = boardSpaces[position];
+    if (!space || space.type !== "property" || space.houses >= 5) return;
+    if (player.money < space.housePrice) return;
+
+    player.money -= space.housePrice;
+    space.houses++;
+    const label = space.houses === 5 ? "un Albergo 🏨" : `la casa #${space.houses} 🏠`;
+    addGameLog(`🏗️ ${player.name} costruisce ${label} su ${space.name}.`);
+    updatePlayersUI();
+    updateSpaceVisuals(position);
+    saveGame();
+}
+
+async function transferRentPayment(payerIndex, ownerIndex, amount, spaceName) {
+    const payer = players[payerIndex];
+    const owner = players[ownerIndex];
+    payer.money -= amount;
+    owner.money += amount;
+    addGameLog(`💸 ${payer.name} paga ${amount} € di affitto a ${owner.name} (${spaceName}).`);
+    updatePlayersUI();
+    saveGame();
+}
+
+async function sendToJail(playerIndex) {
+    let player = players[playerIndex];
+    player.position = 30; 
+    player.inJail = true;
+    player.jailTurns = 0;
+    player.consecutiveDoubles = 0;
+    addGameLog(`🚓 ${player.name} finisce in PRIGIONE!`);
+    await showGameAlert("In Prigione! 🚨", `${player.name} commette un'infrazione e va dritto in PRIGIONE!`, "🚓");
+    updateBoardTokens();
+    updatePlayersUI();
+    diceRolled = true;
+    document.getElementById('btn-roll').style.display = 'none';
+    document.getElementById('btn-next').style.display = 'block';
+    saveGame();
+}
+
+function changeMoney(playerIndex, amount) {
+    players[playerIndex].money += amount;
+    updatePlayersUI();
+    saveGame();
+}
+</file>
+
+<file path="js/engine/movement.js">
+// 5-movement.js
+async function rollDice() {
+    if (diceRolled) return;
+    
+    let player = players[currentPlayerIndex];
+    if (player.isBankrupt) return;
+
+    if (isOnline && currentPlayerIndex !== myPlayerId) {
+        await showGameAlert("Non è il tuo turno", "Attendi che l'altro giocatore finisca la sua mossa.", "⏳");
+        return;
+    }
+
+    if (player.inJail) {
+        const payBail = await showGameConfirm(
+            "Sei in Prigione! 🚨",
+            `${player.name}, vuoi pagare 50 € di cauzione per uscire subito ed effettuare il lancio?`,
+            "🚓",
+            "Paga 50 €",
+            "Tenta il Doppio"
+        );
+        if (payBail) {
+            if (player.money >= 50) {
+                changeMoney(currentPlayerIndex, -50);
+                player.inJail = false;
+                player.jailTurns = 0;
+                addGameLog(`🔓 ${player.name} paga 50 € di cauzione ed esce di prigione.`);
+                await showGameAlert("Libero!", "Sei uscito di prigione pagando la cauzione!", "🔓");
+                updatePlayersUI();
+                saveGame();
+            } else {
+                await showGameAlert("Fondi Insufficienti", "Non hai abbastanza soldi! Devi tentare di fare un doppio.", "💸");
+            }
+        }
+    }
+
+    diceRolled = true; 
+
+    const d1 = Math.floor(Math.random() * 6) + 1;
+    const d2 = Math.floor(Math.random() * 6) + 1;
+    const totale = d1 + d2;
+    lastDiceRoll = totale;
+    const isDouble = (d1 === d2);
+
+    const dice1El = document.getElementById('dice1');
+    const dice2El = document.getElementById('dice2');
+    
+    dice1El.style.transform = 'rotate(360deg)';
+    dice2El.style.transform = 'rotate(-360deg)';
+    
+    setTimeout(async () => {
+        dice1El.textContent = d1;
+        dice2El.textContent = d2;
+        dice1El.style.transform = 'none';
+        dice2El.style.transform = 'none';
+        
+        document.getElementById('dice-result').textContent = `Hai fatto ${totale}!`;
+        addGameLog(`🎲 ${player.name} tira ${d1} + ${d2} = ${totale}${isDouble ? ' (Doppio!)' : ''}`);
+        
+        if (player.inJail) {
+            if (isDouble) {
+                document.getElementById('dice-result').textContent += ' 🔓 Doppio! Sei Libero!';
+                player.inJail = false;
+                player.jailTurns = 0;
+                player.consecutiveDoubles = 0;
+                addGameLog(`🔓 ${player.name} fa doppio ed esce di prigione!`);
+                await moveCurrentPlayer(totale);
+                document.getElementById('btn-roll').style.display = 'none';
+                document.getElementById('btn-next').style.display = 'block';
+            } else {
+                player.jailTurns++;
+                document.getElementById('dice-result').textContent += ' 🔒 Niente doppio. Resti dentro.';
+                if (player.jailTurns >= 3) {
+                    await showGameAlert("Fine Pena", "Sei rimasto dentro per 3 turni. Paghi 50 € di multa forzata ed esci.", "⚖️");
+                    if (player.money < 50) {
+                        await handleBankruptcy(currentPlayerIndex, null);
+                    } else {
+                        changeMoney(currentPlayerIndex, -50);
+                        player.inJail = false;
+                        player.jailTurns = 0;
+                        addGameLog(`⚖️ ${player.name} sconta 3 turni, paga 50 € ed esce.`);
+                        await moveCurrentPlayer(totale);
+                    }
+                }
+                document.getElementById('btn-roll').style.display = 'none';
+                document.getElementById('btn-next').style.display = 'block';
+            }
+        } else {
+            if (isDouble) {
+                player.consecutiveDoubles++;
+                if (player.consecutiveDoubles === 3) {
+                    document.getElementById('dice-result').textContent += ' 🚨 3 Doppi! Eccesso di velocità!';
+                    player.consecutiveDoubles = 0;
+                    addGameLog(`🚨 ${player.name} fa 3 doppi di fila e finisce in prigione!`);
+                    await sendToJail(currentPlayerIndex);
+                    return;
+                }
+            } else {
+                player.consecutiveDoubles = 0;
+            }
+
+            await moveCurrentPlayer(totale);
+            document.getElementById('btn-roll').style.display = 'none';
+            document.getElementById('btn-next').style.display = 'block';
+
+            if(isDouble && !player.isBankrupt && !player.inJail) {
+                document.getElementById('dice-result').textContent += ' 🏆 Doppi! Tira di nuovo!';
+                diceRolled = false; 
+                document.getElementById('btn-roll').style.display = 'block';
+                document.getElementById('btn-next').style.display = 'none';
+            }
+        }
+        saveGame();
+    }, 200);
+}
+
+async function moveCurrentPlayer(steps) {
+    let player = players[currentPlayerIndex];
+    let oldPos = player.position;
+    let newPos = oldPos + steps;
+
+    if (newPos >= 40) {
+        newPos = newPos % 40;
+        changeMoney(currentPlayerIndex, 200); 
+        addGameLog(`💵 ${player.name} passa dal VIA e ritira 200 €.`);
+        await showGameAlert("Passaggio dal VIA!", `${player.name} è passato dal VIA! Incassa 200 €.`, "💵");
+    }
+
+    player.position = newPos;
+    updateBoardTokens();
+    saveGame();
+    
+    await new Promise(r => setTimeout(r, 300));
+    await handleSpaceAction(currentPlayerIndex, newPos);
+}
+
+async function jumpToSpace(playerIndex, targetSpace, checkVia) {
+    let player = players[playerIndex];
+    if (checkVia && targetSpace < player.position) {
+        changeMoney(playerIndex, 200);
+        addGameLog(`💵 ${player.name} passa dal VIA e ritira 200 €.`);
+        await showGameAlert("Passaggio dal VIA!", `${player.name} passa dal VIA! Incassa 200 €.`, "💵");
+    }
+    player.position = targetSpace;
+    updateBoardTokens();
+    saveGame();
+    await new Promise(r => setTimeout(r, 300));
+    await handleSpaceAction(playerIndex, targetSpace);
+}
+
+async function endTurn() {
+    diceRolled = false;
+    let activePlayers = players.filter(p => !p.isBankrupt);
+    if (activePlayers.length <= 1) {
+        addGameLog(`👑 ${activePlayers[0].name} vince la partita!`);
+        await showGameAlert("PARTITA TERMINATA!", `🏆 HA VINTO ${activePlayers[0].name}!!! È il padrone assoluto di Agrigento!`, "👑");
+        document.getElementById('btn-roll').disabled = true;
+        document.getElementById('btn-next').disabled = true;
+        saveGame();
+        return;
+    }
+
+    do {
+        currentPlayerIndex = (currentPlayerIndex + 1) % players.length;
+    } while (players[currentPlayerIndex].isBankrupt);
+    
+    players[currentPlayerIndex].consecutiveDoubles = 0; 
+    
+    document.getElementById('dice-result').textContent = '';
+    document.getElementById('btn-roll').style.display = 'block';
+    document.getElementById('btn-next').style.display = 'none';
+    
+    updatePlayersUI();
+    saveGame();
+    
+    if (players[currentPlayerIndex].isSkipped) {
+        players[currentPlayerIndex].isSkipped = false;
+        addGameLog(`🚦 ${players[currentPlayerIndex].name} salta il turno nel traffico.`);
+        await showGameAlert("Turno Saltato!", `🚦 Il turno di ${players[currentPlayerIndex].name} viene saltato! È bloccato alla rotonda.`, "🚦");
+        saveGame();
+        await endTurn();
+    }
+}
+</file>
+
+<file path="js/multiplayer/events.js">
+// js/multiplayer/events.js
+
+let isProcessingTrade = false;
+
+function handleOnlineTrade() {
+    if (!tradeData || isProcessingTrade) return;
+
+    const fromP = players[tradeData.fromId];
+    const toP = players[tradeData.toId];
+
+    if (tradeData.status === 'pending') {
+        if (isPlayerUnavailable(fromP) || isPlayerUnavailable(toP)) {
+            if (isSeatCoordinator()) {
+                tradeData = null;
+                syncGameState();
+            }
+            return;
+        }
+
+        const createdAt = tradeData.createdAt || Date.now();
+        if (Date.now() - createdAt > ONLINE_ACTION_TIMEOUT_MS && (fromP?.isDisconnected || toP?.isDisconnected)) {
+            if (isSeatCoordinator()) {
+                tradeData = null;
+                syncGameState();
+            }
+            return;
+        }
+
+        // 1. Il destinatario riceve la proposta di scambio
+        if (tradeData.toId === myPlayerId && !toP?.isDisconnected) {
+            isProcessingTrade = true;
+            setTimeout(async () => {
+                await evaluateTradeProposal(tradeData);
+                isProcessingTrade = false;
+            }, 250);
+        }
+    }
+    // 2. Il proponente viene notificato dell'esito (accettato o rifiutato)
+    else if ((tradeData.status === 'accepted' || tradeData.status === 'rejected') && tradeData.fromId === myPlayerId) {
+        isProcessingTrade = true;
+        const targetName = toP ? toP.name : "L'avversario";
+        const wasAccepted = tradeData.status === 'accepted';
+
+        (async () => {
+            tradeData = null;
+            await syncGameState();
+            if (wasAccepted) {
+                await showGameAlert("Scambio Accettato! 🎉", `${targetName} ha accettato la tua offerta!`, "🤝");
+            } else {
+                await showGameAlert("Scambio Rifiutato", `${targetName} ha rifiutato la tua proposta.`, "🚫");
+            }
+            isProcessingTrade = false;
+        })();
+    }
+}
+
+function handleOnlineAuction() {
+    if (!auctionData || isProcessingTrade) return;
+
+    // 1. GESTIONE DEI RILANCI E DEI PASSI
+    if (auctionData.status === "active") {
+        let currentTurnId = auctionData.activeBidders[auctionData.turnIndex];
+        const bidder = players[currentTurnId];
+
+        if (!bidder || isPlayerUnavailable(bidder) || bidder.isDisconnected) {
+            if (isSeatCoordinator()) {
+                auctionData.activeBidders.splice(auctionData.turnIndex, 1);
+                if (auctionData.activeBidders.length === 0) {
+                    chiudiAstaOnline(null, 0);
+                } else {
+                    auctionData.turnIndex = auctionData.turnIndex % auctionData.activeBidders.length;
+                    syncGameState();
+                }
+            }
+            return;
+        }
+
+        if (currentTurnId === myPlayerId) {
+            isProcessingTrade = true;
+
+            setTimeout(async () => {
+                let propertyName = boardSpaces[auctionData.propertyPos].name;
+                let highestBidderName = auctionData.highestBidder !== null ? players[auctionData.highestBidder].name : "Nessuno";
+
+                let choice = await showAuctionModal(
+                    propertyName,
+                    auctionData.currentBid,
+                    highestBidderName,
+                    players[myPlayerId].name,
+                    players[myPlayerId].money
+                );
+
+                if (choice.action === 'pass') {
+                    addGameLog(`⏭️ ${players[myPlayerId].name} passa all'asta per ${propertyName}.`);
+                    auctionData.consecutivePasses++;
+                    auctionData.turnIndex = (auctionData.turnIndex + 1) % auctionData.activeBidders.length;
+                } else if (choice.action === 'quit') {
+                    addGameLog(`🚪 ${players[myPlayerId].name} si ritira dall'asta per ${propertyName}.`);
+                    auctionData.activeBidders.splice(auctionData.turnIndex, 1);
+                    if (auctionData.activeBidders.length > 0) {
+                        auctionData.turnIndex = auctionData.turnIndex % auctionData.activeBidders.length;
+                    }
+                } else if (choice.action === 'bid') {
+                    addGameLog(`💰 ${players[myPlayerId].name} offre ${choice.amount} € per ${propertyName}!`);
+                    auctionData.currentBid = choice.amount;
+                    auctionData.highestBidder = myPlayerId;
+                    auctionData.consecutivePasses = 0;
+                    auctionData.turnIndex = (auctionData.turnIndex + 1) % auctionData.activeBidders.length;
+                }
+
+                // CONTROLLO FINE ASTA LUNGA
+                let endAuction = false;
+                if (auctionData.activeBidders.length === 0) endAuction = true;
+                else if (auctionData.activeBidders.length === 1 && auctionData.highestBidder !== null) endAuction = true;
+                else if (auctionData.highestBidder === null && auctionData.consecutivePasses >= auctionData.activeBidders.length) endAuction = true;
+                else if (auctionData.highestBidder !== null && auctionData.consecutivePasses >= auctionData.activeBidders.length - 1) endAuction = true;
+
+                if (endAuction) {
+                    let finalWinner = null;
+                    if (auctionData.highestBidder !== null && auctionData.activeBidders.includes(auctionData.highestBidder)) {
+                        finalWinner = auctionData.highestBidder;
+                    } else if (auctionData.activeBidders.length === 1 && auctionData.highestBidder !== null) {
+                        finalWinner = auctionData.highestBidder;
+                    }
+                    await chiudiAstaOnline(finalWinner, auctionData.currentBid);
+                } else {
+                    await syncGameState();
+                }
+
+                isProcessingTrade = false;
+            }, 300);
+        }
+    }
+
+    // 2. GESTIONE FINE ASTA (Annuncio a tutti)
+    else if (auctionData.status === "finished") {
+        isProcessingTrade = true;
+        let propertyName = boardSpaces[auctionData.propertyPos].name;
+
+        (async () => {
+            if (auctionData.winnerId !== null) {
+                let winnerName = players[auctionData.winnerId].name;
+                await showGameAlert("🎉 ASTA CONCLUSA!", `${winnerName} si aggiudica ${propertyName} per ${auctionData.finalPrice} €!`, "🏆");
+            } else {
+                let text = auctionData.type === "player" ? "al venditore" : "alla Banca";
+                await showGameAlert("🛑 ASTA CONCLUSA!", `Tutti hanno passato o abbandonato, il terreno resta ${text}.`, "🏛️");
+            }
+
+            if (myPlayerId === 0) {
+                auctionData = null;
+                await syncGameState();
+            } else {
+                auctionData = null;
+            }
+
+            isProcessingTrade = false;
+        })();
+    }
+}
+
+async function chiudiAstaOnline(winnerId, price) {
+    const propertyPos = auctionData.propertyPos;
+    const propertyName = boardSpaces[propertyPos].name;
+    const auctionType = auctionData.type;
+    const sellerId = auctionData.sellerId;
+
+    auctionData.status = "finished";
+    auctionData.winnerId = winnerId;
+    auctionData.finalPrice = price;
+
+    if (winnerId !== null) {
+        addGameLog(`🏆 ${players[winnerId].name} vince l'asta di ${propertyName} per ${price} €!`);
+    } else {
+        addGameLog(`🛑 Asta per ${propertyName} conclusa senza offerte.`);
+    }
+
+    if (isOnline && roomId) {
+        const gameRef = window.db.collection("games").doc(roomId);
+        try {
+            await window.db.runTransaction(async (transaction) => {
+                const doc = await transaction.get(gameRef);
+                if (!doc.exists) return;
+                const data = doc.data();
+
+                if (winnerId !== null) {
+                    data.players[winnerId].money -= price;
+                    if (auctionType === "player" && sellerId !== null) {
+                        data.players[sellerId].money += price;
+                    }
+                    data.boardSpaces[propertyPos].owner = winnerId;
+                }
+
+                transaction.update(gameRef, {
+                    players: data.players,
+                    boardSpaces: data.boardSpaces,
+                    auctionData: auctionData,
+                    gameLogs: gameLogs
+                });
+            });
+        } catch (err) {
+            console.error("Errore chiusura transazione asta:", err);
+        }
+    }
+
+    if (winnerId !== null) {
+        players[winnerId].money -= price;
+        if (auctionType === "player" && sellerId !== null) {
+            players[sellerId].money += price;
+        }
+        boardSpaces[propertyPos].owner = winnerId;
+    }
+
+    updatePlayersUI();
+    updateSpaceVisuals(propertyPos);
+    renderGameLogs();
+}
+</file>
+
+<file path="js/multiplayer/listener.js">
+// js/multiplayer/listener.js
+let seatExpiryTimeoutId = null;
+
+function isSeatCoordinator() {
+    if (!isOnline || myPlayerId === null) return false;
+    const host = players[0];
+    if (host && !host.isBankrupt && !host.seatReleased && !host.isDisconnected) {
+        return myPlayerId === 0;
+    }
+    const firstActive = players.find((p) => p && !p.isBankrupt && !p.seatReleased && !p.isDisconnected);
+    return firstActive ? firstActive.id === myPlayerId : false;
+}
+
+function scheduleSeatExpiryChecks() {
+    if (seatExpiryTimeoutId) {
+        clearTimeout(seatExpiryTimeoutId);
+        seatExpiryTimeoutId = null;
+    }
+    if (!isOnline || !Array.isArray(players)) return;
+
+    const now = Date.now();
+    let nearestRemainingMs = null;
+    const expiredIndices = [];
+
+    players.forEach((p, idx) => {
+        if (!p || p.isBankrupt || p.seatReleased || !p.isDisconnected || !p.disconnectedAt) return;
+        const deadline = getSeatDeadline(p);
+        const remaining = deadline - now;
+        if (remaining <= 0) {
+            expiredIndices.push(idx);
+        } else if (nearestRemainingMs === null || remaining < nearestRemainingMs) {
+            nearestRemainingMs = remaining;
+        }
+    });
+
+    if (isSeatCoordinator()) {
+        expiredIndices.forEach((idx) => releaseExpiredSeat(idx));
+    }
+
+    if (nearestRemainingMs !== null) {
+        seatExpiryTimeoutId = setTimeout(() => {
+            scheduleSeatExpiryChecks();
+        }, Math.min(nearestRemainingMs + 150, SEAT_GRACE_MS));
+    }
+}
+
+function ascoltaCambiamentiPartita() {
+    window.db.collection("games").doc(roomId).onSnapshot((doc) => {
+        if (!doc.exists) return;
+
+        const data = doc.data();
+
+        players = data.players || players;
+        currentPlayerIndex = data.currentPlayerIndex !== undefined ? data.currentPlayerIndex : currentPlayerIndex;
+        diceRolled = data.diceRolled !== undefined ? data.diceRolled : diceRolled;
+        lastDiceRoll = data.lastDiceRoll !== undefined ? data.lastDiceRoll : lastDiceRoll;
+        auctionData = data.auctionData || null;
+        tradeData = data.tradeData || null;
+        gameLogs = data.gameLogs || gameLogs;
+
+        const me = players[myPlayerId];
+        if (me && me.seatReleased) {
+            clearSessionState();
+            isOnline = false;
+            if (seatExpiryTimeoutId) {
+                clearTimeout(seatExpiryTimeoutId);
+                seatExpiryTimeoutId = null;
+            }
+            window.location.reload();
+            return;
+        }
+
+        if (data.boardSpaces) {
+            Object.keys(data.boardSpaces).forEach(pos => {
+                if (boardSpaces[pos]) {
+                    boardSpaces[pos].owner = data.boardSpaces[pos].owner !== undefined ? data.boardSpaces[pos].owner : null;
+                    boardSpaces[pos].houses = data.boardSpaces[pos].houses !== undefined ? data.boardSpaces[pos].houses : 0;
+                    boardSpaces[pos].mortgaged = data.boardSpaces[pos].mortgaged !== undefined ? data.boardSpaces[pos].mortgaged : false;
+                }
+            });
+        }
+
+        if (data.d1) {
+            document.getElementById('dice1').textContent = data.d1;
+            document.getElementById('dice2').textContent = data.d2;
+
+            if (auctionData && auctionData.status === "active") {
+                document.getElementById('dice-result').textContent = `🔨 Asta in corso per ${boardSpaces[auctionData.propertyPos].name}...`;
+                document.getElementById('dice-result').style.color = "#e74c3c";
+            } else {
+                document.getElementById('dice-result').textContent = data.diceResultText;
+                document.getElementById('dice-result').style.color = "#f1c40f";
+            }
+        }
+
+        // Allinea visibilità bottoni Lancia Dadi / Passa il Turno anche dopo un refresh
+        if (currentPlayerIndex === myPlayerId) {
+            if (diceRolled) {
+                document.getElementById('btn-roll').style.display = 'none';
+                document.getElementById('btn-next').style.display = 'block';
+            } else {
+                document.getElementById('btn-roll').style.display = 'block';
+                document.getElementById('btn-next').style.display = 'none';
+            }
+        } else {
+            document.getElementById('btn-roll').style.display = 'block';
+            document.getElementById('btn-next').style.display = 'none';
+        }
+
+        if (data.status === "playing") {
+            document.getElementById('setup-screen').style.display = 'none';
+            document.getElementById('game-ui').style.display = '';
+        } else {
+            const list = document.getElementById('players-list-setup');
+            list.innerHTML = '';
+            players.forEach(p => {
+                if (p.seatReleased) return;
+                const li = document.createElement('li');
+                li.textContent = `${p.token} ${p.name} ${p.id === 0 ? '(Host)' : ''} ${p.isDisconnected ? '(Disconnesso)' : ''}`;
+                list.appendChild(li);
+            });
+
+            if (myPlayerId === 0 && players.filter(p => !p.seatReleased).length >= 2) {
+                document.getElementById('btn-start-online').style.display = 'block';
+            }
+        }
+
+        updatePlayersUI();
+        updateBoardTokens();
+        renderGameLogs();
+        Object.keys(boardSpaces).forEach(pos => updateSpaceVisuals(pos));
+
+        scheduleSeatExpiryChecks();
+
+        if (typeof handleOnlineAuction === 'function') {
+            handleOnlineAuction();
+        }
+        if (typeof handleOnlineTrade === 'function') {
+            handleOnlineTrade();
+        }
+    });
+}
+</file>
+
+<file path="js/multiplayer/setup.js">
+// js/multiplayer/setup.js
+
+function showSetupMessage(msg, type) {
+    const msgDiv = document.getElementById('setup-message');
+    msgDiv.textContent = msg;
+    msgDiv.className = `setup-message ${type}`;
+    msgDiv.style.display = 'block';
+
+    if (type === 'error') {
+        setTimeout(() => { msgDiv.style.display = 'none'; }, 4000);
+    }
+}
+
+function resetBtn(btnId, originalText) {
+    const btn = document.getElementById(btnId);
+    if (btn) {
+        btn.classList.remove('loading');
+        btn.disabled = false;
+        if (originalText) btn.textContent = originalText;
+    }
+}
+
+function saveSessionState() {
+    if (isOnline && roomId && myPlayerId !== null) {
+        sessionStorage.setItem('agrigentopoly_roomId', roomId);
+        sessionStorage.setItem('agrigentopoly_playerId', myPlayerId.toString());
+        localStorage.setItem('agrigentopoly_online_session', JSON.stringify({
+            roomId: roomId,
+            myPlayerId: myPlayerId
+        }));
+    }
+}
+
+function clearSessionState() {
+    sessionStorage.removeItem('agrigentopoly_roomId');
+    sessionStorage.removeItem('agrigentopoly_playerId');
+    localStorage.removeItem('agrigentopoly_online_session');
+}
+
+function copiaCodice() {
+    const code = document.getElementById('online-room-id-display').textContent;
+    navigator.clipboard.writeText(code).then(() => {
+        const btn = document.getElementById('btn-copy-code');
+        btn.innerHTML = '✅ Copiato!';
+        btn.style.backgroundColor = '#27ae60';
+        setTimeout(() => {
+            btn.innerHTML = '📋 Copia';
+            btn.style.backgroundColor = '';
+        }, 2000);
+    }).catch(err => {
+        console.error('Errore nella copia: ', err);
+        showSetupMessage("❌ Impossibile copiare il codice.", "error");
+    });
+}
+
+function generateRoomCode() {
+    return Math.random().toString(36).substring(2, 7).toUpperCase();
+}
+
+async function creaStanza() {
+    let nameInput = document.getElementById('playerName').value.trim();
+    let tokenSelect = document.getElementById('playerToken').value;
+
+    if (nameInput === '') {
+        showSetupMessage("⚠️ Inserisci il tuo nome allo Step 1 prima di creare la stanza.", "error");
+        return;
+    }
+
+    const btnCreate = document.getElementById('btn-create-room');
+    btnCreate.classList.add('loading');
+    btnCreate.disabled = true;
+
+    roomId = generateRoomCode();
+    myPlayerId = 0;
+    isOnline = true;
+
+    const primoGiocatore = {
+        id: 0, name: nameInput, token: tokenSelect, position: 0, money: 1500,
+        inJail: false, jailTurns: 0, isSkipped: false, isBankrupt: false, consecutiveDoubles: 0,
+        isDisconnected: false, disconnectedAt: null, seatLockedUntil: null, seatReleased: false
+    };
+
+    players = [primoGiocatore];
+    gameLogs = [{ time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }), text: `🎉 ${nameInput} ha creato la stanza ${roomId}.` }];
+
+    const gameData = {
+        status: "waiting",
+        currentPlayerIndex: 0,
+        diceRolled: false,
+        lastDiceRoll: 7,
+        players: players,
+        boardSpaces: boardSpaces,
+        diceResultText: "",
+        d1: 1, d2: 1,
+        auctionData: null,
+        tradeData: null,
+        gameLogs: gameLogs
+    };
+
+    try {
+        await window.db.collection("games").doc(roomId).set(gameData);
+        saveSessionState();
+
+        document.getElementById('step-1-container').style.display = 'none';
+        document.getElementById('step-2-container').style.display = 'none';
+
+        document.getElementById('online-room-id-display').textContent = roomId;
+        const lobby = document.getElementById('online-lobby-status');
+        lobby.classList.remove('hidden-start');
+        lobby.classList.add('fade-in');
+
+        showSetupMessage(`🎉 Stanza creata! Invia il codice in basso ai tuoi amici.`, "success");
+        ascoltaCambiamentiPartita();
+    } catch (error) {
+        console.error("Errore Firebase:", error);
+        showSetupMessage("❌ Errore di rete. Controlla la tua connessione.", "error");
+        resetBtn('btn-create-room', '✨ Crea Nuova Stanza');
+    }
+}
+
+async function uniscitiStanza() {
+    let nameInput = document.getElementById('playerName').value.trim();
+    let tokenSelect = document.getElementById('playerToken').value;
+    let codeInput = document.getElementById('roomCode').value.trim().toUpperCase();
+
+    if (nameInput === '') {
+        showSetupMessage("⚠️ Inserisci il tuo nome allo Step 1 prima di entrare.", "error"); return;
+    }
+    if (codeInput === '') {
+        showSetupMessage("⚠️ Manca il codice della stanza! Fattelo inviare da chi l'ha creata.", "error"); return;
+    }
+
+    const btnJoin = document.getElementById('btn-join-room');
+    btnJoin.classList.add('loading');
+    btnJoin.disabled = true;
+
+    try {
+        const gameRef = window.db.collection("games").doc(codeInput);
+
+        const assignedPlayerId = await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) throw new Error("NOT_FOUND");
+
+            const data = doc.data();
+            if (data.status === "playing") throw new Error("ALREADY_PLAYING");
+            if (data.players.length >= 6) throw new Error("ROOM_FULL");
+            if (data.players.some(p => p.token === tokenSelect)) throw new Error("TOKEN_TAKEN");
+
+            const newId = data.players.length;
+            const nuovoGiocatore = {
+                id: newId, name: nameInput, token: tokenSelect, position: 0, money: 1500,
+                inJail: false, jailTurns: 0, isSkipped: false, isBankrupt: false, consecutiveDoubles: 0,
+                isDisconnected: false, disconnectedAt: null, seatLockedUntil: null, seatReleased: false
+            };
+
+            const updatedPlayers = [...data.players, nuovoGiocatore];
+            const updatedLogs = [
+                { time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }), text: `👋 ${nameInput} (${tokenSelect}) è entrato nella partita.` },
+                ...(data.gameLogs || [])
+            ];
+
+            transaction.update(gameRef, { players: updatedPlayers, gameLogs: updatedLogs });
+            return newId;
+        });
+
+        roomId = codeInput;
+        myPlayerId = assignedPlayerId;
+        isOnline = true;
+        saveSessionState();
+
+        document.getElementById('step-1-container').style.display = 'none';
+        document.getElementById('step-2-container').style.display = 'none';
+
+        document.getElementById('online-room-id-display').textContent = roomId;
+        const lobby = document.getElementById('online-lobby-status');
+        lobby.classList.remove('hidden-start');
+        lobby.classList.add('fade-in');
+
+        showSetupMessage(`✅ Connesso con successo! In attesa che l'Host avvii la partita...`, "success");
+        ascoltaCambiamentiPartita();
+    } catch (error) {
+        console.error("Errore:", error);
+        const errMap = {
+            "NOT_FOUND": "❌ Stanza inesistente! Controlla di aver scritto bene il codice.",
+            "ALREADY_PLAYING": "⛔ Partita già avviata! Non puoi più entrare.",
+            "ROOM_FULL": "⛔ Stanza piena! Ci sono già 6 giocatori.",
+            "TOKEN_TAKEN": `⚠️ La pedina ${tokenSelect} è già stata presa! Scegline un'altra allo Step 1.`
+        };
+        showSetupMessage(errMap[error.message] || "❌ Errore durante la connessione al server.", "error");
+        resetBtn('btn-join-room', '🚀 Unisciti');
+    }
+}
+
+async function avviaPartitaOnline() {
+    if (myPlayerId !== 0) return;
+    if (players.length < 2) {
+        showSetupMessage("⚠️ Servono almeno 2 giocatori nella stanza per iniziare!", "error");
+        return;
+    }
+
+    const btnStartOnline = document.getElementById('btn-start-online');
+    btnStartOnline.classList.add('loading');
+    btnStartOnline.disabled = true;
+
+    try {
+        addGameLog("🚀 La partita è iniziata! Buon divertimento!");
+        const setupScreen = document.getElementById('setup-screen');
+        setupScreen.classList.add('fade-out');
+
+        setTimeout(() => {
+            setupScreen.style.display = 'none';
+            document.getElementById('game-ui').style.display = '';
+        }, 400);
+
+        await window.db.collection("games").doc(roomId).update({
+            status: "playing",
+            gameLogs: gameLogs
+        });
+    } catch (e) {
+        console.error(e);
+        showSetupMessage("❌ Si è verificato un errore durante l'avvio.", "error");
+        resetBtn('btn-start-online', '▶ Avvia la Partita! 🚀');
+    }
+}
+
+document.addEventListener('visibilitychange', () => {
+    if (!isOnline) return;
+    if (document.visibilityState === 'hidden') {
+        markPlayerDisconnected();
+    } else if (document.visibilityState === 'visible') {
+        clearPlayerDisconnectedFlag();
+    }
+});
+
+window.addEventListener('pagehide', () => {
+    if (isOnline) {
+        markPlayerDisconnected();
+    }
+});
+
+// Ripristina automaticamente partite Online o Locali al refresh della pagina
+window.addEventListener('load', async () => {
+    const nameInput = document.getElementById('playerName');
+    const btnAddLocal = document.getElementById('btn-add-local');
+    const btnCreateRoom = document.getElementById('btn-create-room');
+    const btnJoinRoom = document.getElementById('btn-join-room');
+
+    if (nameInput) {
+        nameInput.addEventListener('input', () => {
+            const hasName = nameInput.value.trim().length > 0;
+            if (btnAddLocal) btnAddLocal.disabled = !hasName;
+            if (btnCreateRoom) btnCreateRoom.disabled = !hasName;
+            if (btnJoinRoom) btnJoinRoom.disabled = !hasName;
+        });
+    }
+
+    // 1. Controllo riconnessione Online (prima sessionStorage poi localStorage)
+    let savedRoom = sessionStorage.getItem('agrigentopoly_roomId');
+    let savedPlayerId = sessionStorage.getItem('agrigentopoly_playerId');
+
+    if (!savedRoom || savedPlayerId === null) {
+        try {
+            const rawOnline = localStorage.getItem('agrigentopoly_online_session');
+            if (rawOnline) {
+                const parsed = JSON.parse(rawOnline);
+                savedRoom = parsed.roomId;
+                savedPlayerId = parsed.myPlayerId;
+            }
+        } catch (e) {}
+    }
+
+    if (savedRoom && savedPlayerId !== null && window.db) {
+        try {
+            const doc = await window.db.collection("games").doc(savedRoom).get();
+            if (doc.exists) {
+                const data = doc.data();
+                const parsedId = parseInt(savedPlayerId);
+                const savedPlayer = data.players && data.players[parsedId];
+                if (savedPlayer) {
+                    if (savedPlayer.seatReleased || (savedPlayer.isDisconnected && isSeatGraceExpired(savedPlayer))) {
+                        clearSessionState();
+                        showSetupMessage("⏳ Il minuto per rientrare è scaduto: il posto è stato liberato.", "error");
+                        return;
+                    }
+
+                    roomId = savedRoom;
+                    myPlayerId = parsedId;
+                    isOnline = true;
+                    saveSessionState();
+
+                    document.getElementById('step-1-container').style.display = 'none';
+                    document.getElementById('step-2-container').style.display = 'none';
+                    document.getElementById('online-room-id-display').textContent = roomId;
+
+                    if (data.status === "playing") {
+                        document.getElementById('setup-screen').style.display = 'none';
+                        document.getElementById('game-ui').style.display = '';
+                    } else {
+                        const lobby = document.getElementById('online-lobby-status');
+                        lobby.classList.remove('hidden-start');
+                        lobby.classList.add('fade-in');
+                        showSetupMessage(`🔄 Riconnesso alla lobby ${roomId}!`, "success");
+                    }
+
+                    ascoltaCambiamentiPartita();
+                    if (savedPlayer.isDisconnected) {
+                        clearPlayerDisconnectedFlag();
+                    }
+                    return;
+                }
+            }
+            clearSessionState();
+        } catch (err) {
+            console.error("Errore riconnessione online:", err);
+        }
+    }
+
+    // 2. Controllo ripristino Partita Locale (Offline)
+    try {
+        const rawLocal = localStorage.getItem('agrigentopoly_local_save');
+        if (rawLocal) {
+            const localState = JSON.parse(rawLocal);
+            if (localState && Array.isArray(localState.players) && localState.players.length >= 2) {
+                players = localState.players;
+                currentPlayerIndex = localState.currentPlayerIndex || 0;
+                diceRolled = localState.diceRolled || false;
+                lastDiceRoll = localState.lastDiceRoll || 7;
+                gameLogs = localState.gameLogs || [];
+
+                if (localState.boardSpaces) {
+                    Object.keys(localState.boardSpaces).forEach(pos => {
+                        if (boardSpaces[pos]) {
+                            boardSpaces[pos].owner = localState.boardSpaces[pos].owner !== undefined ? localState.boardSpaces[pos].owner : null;
+                            boardSpaces[pos].houses = localState.boardSpaces[pos].houses || 0;
+                            boardSpaces[pos].mortgaged = localState.boardSpaces[pos].mortgaged || false;
+                        }
+                    });
+                }
+
+                document.getElementById('setup-screen').style.display = 'none';
+                document.getElementById('game-ui').style.display = '';
+                document.getElementById('dice1').textContent = localState.d1 || '1';
+                document.getElementById('dice2').textContent = localState.d2 || '1';
+                document.getElementById('dice-result').textContent = localState.diceResultText || '';
+
+                if (localState.btnRollVisible === false) {
+                    document.getElementById('btn-roll').style.display = 'none';
+                    document.getElementById('btn-next').style.display = 'block';
+                }
+
+                updatePlayersUI();
+                updateBoardTokens();
+                renderGameLogs();
+                Object.keys(boardSpaces).forEach(pos => updateSpaceVisuals(pos));
+            }
+        }
+    } catch (e) {
+        console.error("Errore ripristino partita locale:", e);
+    }
+});
+</file>
+
+<file path="js/multiplayer/sync.js">
+// js/multiplayer/sync.js
+let lastDisconnectSyncAt = 0;
+
+async function syncGameState() {
+    if (!isOnline || !roomId) return;
+
+    const d1Text = document.getElementById('dice1').textContent;
+    const d2Text = document.getElementById('dice2').textContent;
+    const resText = document.getElementById('dice-result').textContent;
+
+    try {
+        await window.db.collection("games").doc(roomId).update({
+            players: players,
+            currentPlayerIndex: currentPlayerIndex,
+            diceRolled: diceRolled,
+            lastDiceRoll: lastDiceRoll,
+            boardSpaces: boardSpaces,
+            d1: parseInt(d1Text) || 1,
+            d2: parseInt(d2Text) || 1,
+            diceResultText: resText,
+            auctionData: auctionData,
+            tradeData: tradeData,
+            gameLogs: gameLogs
+        });
+    } catch (e) {
+        console.error("Errore syncGameState:", e);
+    }
+}
+
+async function markPlayerDisconnected() {
+    if (!isOnline || !roomId || myPlayerId === null || !window.db) return;
+
+    const now = Date.now();
+    if (now - lastDisconnectSyncAt < 3000) return;
+    lastDisconnectSyncAt = now;
+
+    const me = players[myPlayerId];
+    if (!me || isPlayerUnavailable(me) || me.isDisconnected) return;
+
+    const gameRef = window.db.collection("games").doc(roomId);
+    try {
+        await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) return;
+
+            const data = doc.data();
+            const p = data.players?.[myPlayerId];
+            if (!p || p.isBankrupt || p.seatReleased || p.isDisconnected) return;
+
+            p.isDisconnected = true;
+            p.disconnectedAt = now;
+            p.seatLockedUntil = now + SEAT_GRACE_MS;
+
+            const logEntry = {
+                time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                text: `⏳ ${p.name} si è disconnesso: posto riservato per 60s.`
+            };
+            const updatedLogs = [logEntry, ...(data.gameLogs || [])].slice(0, 35);
+
+            transaction.update(gameRef, {
+                players: data.players,
+                gameLogs: updatedLogs
+            });
+        });
+    } catch (e) {
+        console.error("Errore markPlayerDisconnected:", e);
+    }
+}
+
+async function clearPlayerDisconnectedFlag() {
+    if (!isOnline || !roomId || myPlayerId === null || !window.db) return;
+
+    const me = players[myPlayerId];
+    if (!me || !me.isDisconnected || me.seatReleased) return;
+
+    const gameRef = window.db.collection("games").doc(roomId);
+    try {
+        await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) return;
+
+            const data = doc.data();
+            const p = data.players?.[myPlayerId];
+            if (!p || !p.isDisconnected || p.seatReleased) return;
+
+            p.isDisconnected = false;
+            p.disconnectedAt = null;
+            p.seatLockedUntil = null;
+
+            transaction.update(gameRef, { players: data.players });
+        });
+    } catch (e) {
+        console.error("Errore clearPlayerDisconnectedFlag:", e);
+    }
+}
+
+async function releaseExpiredSeat(playerIndex) {
+    if (!isOnline || !roomId || !window.db) return;
+
+    const gameRef = window.db.collection("games").doc(roomId);
+    try {
+        await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) return;
+
+            const data = doc.data();
+            const target = data.players?.[playerIndex];
+            if (!target || target.seatReleased || target.isBankrupt) return;
+            if (!target.isDisconnected || !target.disconnectedAt) return;
+
+            const deadline = target.seatLockedUntil || (target.disconnectedAt + SEAT_GRACE_MS);
+            if (Date.now() <= deadline) return;
+
+            target.isBankrupt = true;
+            target.seatReleased = true;
+            target.isDisconnected = false;
+            target.money = 0;
+            target.inJail = false;
+
+            const releasedProps = [];
+            if (data.boardSpaces) {
+                Object.keys(data.boardSpaces).forEach((pos) => {
+                    const space = data.boardSpaces[pos];
+                    if (space && space.owner === playerIndex) {
+                        space.owner = null;
+                        space.houses = 0;
+                        space.mortgaged = false;
+                        releasedProps.push(space.name);
+                    }
+                });
+            }
+
+            let nextTurn = data.currentPlayerIndex;
+            let nextDiceRolled = data.diceRolled;
+            const activePlayers = data.players.filter((p) => !p.isBankrupt && !p.seatReleased);
+
+            if (activePlayers.length > 1 && data.currentPlayerIndex === playerIndex) {
+                let guard = 0;
+                do {
+                    nextTurn = (nextTurn + 1) % data.players.length;
+                    guard++;
+                } while (
+                    (data.players[nextTurn].isBankrupt || data.players[nextTurn].seatReleased) &&
+                    guard <= data.players.length
+                );
+                nextDiceRolled = false;
+            }
+
+            let nextAuction = data.auctionData || null;
+            if (nextAuction && nextAuction.status === "active") {
+                const bidderId = nextAuction.activeBidders?.[nextAuction.turnIndex];
+                if (bidderId === playerIndex || nextAuction.sellerId === playerIndex) {
+                    nextAuction = null;
+                }
+            }
+
+            let nextTrade = data.tradeData || null;
+            if (nextTrade && nextTrade.status === "pending" &&
+                (nextTrade.fromId === playerIndex || nextTrade.toId === playerIndex)) {
+                nextTrade = null;
+            }
+
+            const propNote = releasedProps.length > 0
+                ? ` Proprietà alla Banca: ${releasedProps.join(', ')}.`
+                : '';
+            const logEntry = {
+                time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                text: `🚪 ${target.name} non è rientrato entro 60s ed è stato eliminato.${propNote}`
+            };
+            const updatedLogs = [logEntry, ...(data.gameLogs || [])].slice(0, 35);
+
+            transaction.update(gameRef, {
+                players: data.players,
+                boardSpaces: data.boardSpaces,
+                currentPlayerIndex: nextTurn,
+                diceRolled: nextDiceRolled,
+                auctionData: nextAuction,
+                tradeData: nextTrade,
+                gameLogs: updatedLogs
+            });
+        });
+    } catch (e) {
+        console.error("Errore releaseExpiredSeat:", e);
+    }
+}
+
+async function executeAtomicPropertyPurchase(playerIndex, position) {
+    if (!isOnline || !roomId) return;
+    const gameRef = window.db.collection("games").doc(roomId);
+
+    try {
+        await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) return;
+
+            const data = doc.data();
+            const remoteSpace = data.boardSpaces[position];
+            const remotePlayer = data.players[playerIndex];
+
+            if (!remoteSpace || remoteSpace.owner !== null) {
+                throw new Error("ALREADY_OWNED");
+            }
+            if (remotePlayer.money < remoteSpace.price) {
+                throw new Error("NO_FUNDS");
+            }
+
+            remotePlayer.money -= remoteSpace.price;
+            remoteSpace.owner = playerIndex;
+
+            const logEntry = {
+                time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                text: `🏷️ ${remotePlayer.name} acquista ${remoteSpace.name} per ${remoteSpace.price} €.`
+            };
+            const updatedLogs = [logEntry, ...(data.gameLogs || [])].slice(0, 35);
+
+            players[playerIndex].money = remotePlayer.money;
+            boardSpaces[position].owner = playerIndex;
+            gameLogs = updatedLogs;
+
+            transaction.update(gameRef, {
+                players: data.players,
+                boardSpaces: data.boardSpaces,
+                gameLogs: updatedLogs
+            });
+        });
+
+        updatePlayersUI();
+        updateSpaceVisuals(position);
+        renderGameLogs();
+    } catch (e) {
+        console.error("Errore acquisto atomico:", e);
+        if (e.message === "ALREADY_OWNED") {
+            await showGameAlert("Troppo Tardi!", "Questa proprietà è già stata acquistata!", "⚠️");
+        }
+    }
+}
+
+async function executeAtomicTrade(proposal) {
+    if (!isOnline || !roomId) return;
+    const gameRef = window.db.collection("games").doc(roomId);
+
+    try {
+        await window.db.runTransaction(async (transaction) => {
+            const doc = await transaction.get(gameRef);
+            if (!doc.exists) return;
+
+            const data = doc.data();
+            const fromP = data.players[proposal.fromId];
+            const toP = data.players[proposal.toId];
+
+            fromP.money -= proposal.offerMoney;
+            toP.money += proposal.offerMoney;
+
+            toP.money -= proposal.requestMoney;
+            fromP.money += proposal.requestMoney;
+
+            proposal.offerProps.forEach(pos => {
+                if (data.boardSpaces[pos]) data.boardSpaces[pos].owner = proposal.toId;
+            });
+            proposal.requestProps.forEach(pos => {
+                if (data.boardSpaces[pos]) data.boardSpaces[pos].owner = proposal.fromId;
+            });
+
+            const logEntry = {
+                time: new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }),
+                text: `🤝 Scambio completato tra ${fromP.name} e ${toP.name}!`
+            };
+            const updatedLogs = [logEntry, ...(data.gameLogs || [])].slice(0, 35);
+            const finishedTrade = { ...proposal, status: 'accepted' };
+
+            transaction.update(gameRef, {
+                players: data.players,
+                boardSpaces: data.boardSpaces,
+                tradeData: finishedTrade,
+                gameLogs: updatedLogs
+            });
+        });
+    } catch (e) {
+        console.error("Errore scambio atomico:", e);
+    }
+}
+</file>
+
+<file path="js/ui/board-ui.js">
+// js/ui/board-ui.js
+let disconnectCountdownInterval = null;
+
+function syncDisconnectCountdownTicker() {
+    const hasDisconnected = isOnline && players.some(p => p && !p.isBankrupt && !p.seatReleased && p.isDisconnected && p.disconnectedAt);
+
+    if (hasDisconnected && !disconnectCountdownInterval) {
+        disconnectCountdownInterval = setInterval(() => {
+            const badges = document.querySelectorAll('.disconnect-countdown');
+            if (badges.length === 0) return;
+            badges.forEach((el) => {
+                const idx = parseInt(el.getAttribute('data-player-id'), 10);
+                const p = players[idx];
+                if (!p || !p.isDisconnected) return;
+                const left = Math.max(0, Math.ceil((getSeatDeadline(p) - Date.now()) / 1000));
+                el.textContent = `DISCONNESSO (${left}s)`;
+            });
+        }, 1000);
+    } else if (!hasDisconnected && disconnectCountdownInterval) {
+        clearInterval(disconnectCountdownInterval);
+        disconnectCountdownInterval = null;
+    }
+}
+
+function updatePlayersUI() {
+    const container = document.getElementById('active-players-container');
+    container.innerHTML = '';
+
+    players.forEach((p, index) => {
+        const isReleased = Boolean(p.seatReleased);
+        const isDisconnected = !p.isBankrupt && !isReleased && Boolean(p.isDisconnected);
+        const isActive = (index === currentPlayerIndex && !p.isBankrupt && !isReleased) ? 'active-turn' : '';
+        const card = document.createElement('div');
+        card.className = `player-card ${isActive}`;
+
+        if (p.isBankrupt || isReleased) {
+            card.style.opacity = '0.35';
+            card.style.textDecoration = 'line-through';
+        }
+
+        let ownedCount = Object.values(boardSpaces).filter(s => s.owner === index).length;
+
+        const abilitaAzioni = !p.isBankrupt && !isReleased && index === currentPlayerIndex && (!isOnline || myPlayerId === index);
+        const otherActivePlayers = players.filter(op => !op.isBankrupt && !op.seatReleased && op.id !== index).length > 0;
+
+        let statusBadge = '';
+        if (isReleased) {
+            statusBadge = ' 🚪 <span style="color:#e74c3c; font-size:0.8rem; font-weight:bold;">ELIMINATO</span>';
+        } else if (p.isBankrupt) {
+            statusBadge = ' 💀 <span style="color:#e74c3c; font-size:0.8rem; font-weight:bold;">FALLITO</span>';
+        } else if (isDisconnected) {
+            const left = Math.max(0, Math.ceil((getSeatDeadline(p) - Date.now()) / 1000));
+            statusBadge = ` ⏳ <span class="disconnect-countdown" data-player-id="${index}" style="color:#f39c12; font-size:0.8rem; font-weight:bold;">DISCONNESSO (${left}s)</span>`;
+        } else if (p.inJail) {
+            statusBadge = ' 🚨 <span style="color:#e74c3c; font-size:0.8rem; font-weight:bold;">IN PRIGIONE</span>';
+        }
+
+        card.innerHTML = `
+            <div style="font-weight:bold; font-size:1.1rem;">
+                ${p.token} <span style="color:#bdc3c7; font-size:0.9rem;">${p.name}</span>${statusBadge}
+            </div>
+            <div style="font-weight:bold; color:#2ecc71;">${p.money} €</div>
+            <div style="font-size:0.75rem; color:#bdc3c7; margin-bottom:5px; width:100%;">Proprietà: ${(p.isBankrupt || isReleased) ? 0 : ownedCount}</div>
+            ${abilitaAzioni ? `
+                <div style="display:flex; gap:6px; width:100%; margin-top:4px;">
+                    <button onclick="manageProperties(${index})" style="background-color:#2980b9; padding:5px; font-size:0.75rem; margin-top:0;">🏘️ Proprietà</button>
+                    ${otherActivePlayers ? `<button onclick="openTradeBuilder(${index})" style="background-color:#8e44ad; padding:5px; font-size:0.75rem; margin-top:0;">🤝 Scambia</button>` : ''}
+                </div>
+            ` : ''}
+        `;
+        container.appendChild(card);
+    });
+
+    if (players[currentPlayerIndex]) {
+        document.getElementById('turn-indicator').textContent = `🎲 Turno di: ${players[currentPlayerIndex].name}`;
+    }
+
+    if (isOnline) {
+        const isMyTurn = (currentPlayerIndex === myPlayerId);
+        const me = players[myPlayerId];
+        const canAct = isMyTurn && me && !me.isBankrupt && !me.seatReleased;
+        document.getElementById('btn-roll').disabled = !canAct;
+        document.getElementById('btn-next').disabled = !canAct;
+    }
+
+    syncDisconnectCountdownTicker();
+}
+
+function updateBoardTokens() {
+    for (let i = 0; i < 40; i++) {
+        let box = document.getElementById(`space-${i}`);
+        if (box) {
+            let container = box.querySelector('.tokens-container');
+            if (container) container.innerHTML = '';
+        }
+    }
+    players.forEach(p => {
+        if (p.isBankrupt || p.seatReleased) return;
+        let box = document.getElementById(`space-${p.position}`);
+        if (box) {
+            let container = box.querySelector('.tokens-container');
+            if (container) {
+                let tokenEl = document.createElement('div');
+                tokenEl.className = 'token';
+                tokenEl.textContent = p.token;
+                container.appendChild(tokenEl);
+            }
+        }
+    });
+}
+
+function updateSpaceVisuals(position) {
+    let box = document.getElementById(`space-${position}`);
+    let space = boardSpaces[position];
+    if (!box || !space) return;
+
+    let ownerBadge = box.querySelector('.owner-badge');
+    let houseBadge = box.querySelector('.house-badge');
+
+    if (space.owner === null || !players[space.owner]) {
+        if (ownerBadge) ownerBadge.textContent = '';
+        if (houseBadge) houseBadge.textContent = '';
+        return;
+    }
+
+    if (!ownerBadge) {
+        ownerBadge = document.createElement('div');
+        ownerBadge.className = 'owner-badge';
+        ownerBadge.style.position = 'absolute'; ownerBadge.style.bottom = '2px';
+        ownerBadge.style.left = '5px'; ownerBadge.style.fontSize = '0.7rem';
+        box.appendChild(ownerBadge);
+    }
+    ownerBadge.textContent = `👑${players[space.owner].token}`;
+
+    if (!houseBadge) {
+        houseBadge = document.createElement('div');
+        houseBadge.className = 'house-badge';
+        houseBadge.style.position = 'absolute'; houseBadge.style.top = '2px';
+        houseBadge.style.right = '5px'; houseBadge.style.fontSize = '0.75rem';
+        box.appendChild(houseBadge);
+    }
+
+    if (space.mortgaged) {
+        houseBadge.textContent = "🔒 IPOTECA";
+        houseBadge.style.color = "#e74c3c";
+    } else if (space.type === "property") {
+        houseBadge.style.color = "#ecf0f1";
+        if (space.houses === 5) {
+            houseBadge.textContent = "🏨 H";
+            houseBadge.style.color = "#f1c40f";
+        } else if (space.houses > 0) {
+            houseBadge.textContent = "🏠".repeat(space.houses);
+        } else {
+            houseBadge.textContent = "";
+        }
+    } else {
+        houseBadge.textContent = "";
+    }
+}
+
+function renderGameLogs() {
+    const list = document.getElementById('game-log-list');
+    if (!list) return;
+
+    if (!gameLogs || gameLogs.length === 0) {
+        list.innerHTML = '<div class="game-log-item" style="color:#7f8c8d; font-style:italic;">Nessun evento registrato...</div>';
+        return;
+    }
+
+    list.innerHTML = '';
+    gameLogs.forEach(entry => {
+        const item = document.createElement('div');
+        item.className = 'game-log-item';
+        item.innerHTML = `<span class="log-time">[${entry.time}]</span>${entry.text}`;
+        list.appendChild(item);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    for (let i = 0; i < 40; i++) {
+        const spaceEl = document.getElementById(`space-${i}`);
+        if (spaceEl) {
+            spaceEl.addEventListener('click', () => {
+                showSpaceDetailsModal(i);
+            });
+        }
+    }
+});
+</file>
+
+<file path="js/ui/modal-ui.js">
+// modal-ui.js
+// Sistema centralizzato per Modali HTML/CSS non bloccanti, Carte Contratto e Scambi (Trading)
+
+function closeGameModal() {
+    const modal = document.getElementById('custom-game-modal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.getElementById('modal-body').innerHTML = '';
+        document.getElementById('modal-actions').innerHTML = '';
+    }
+}
+
+function showGameAlert(title, message, icon = 'ℹ️', btnText = 'OK') {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('custom-game-modal');
+        document.getElementById('modal-icon').textContent = icon;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = `<p>${message}</p>`;
+
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+
+        const okBtn = document.createElement('button');
+        okBtn.className = 'btn-modal-primary';
+        okBtn.textContent = btnText;
+        okBtn.onclick = () => {
+            closeGameModal();
+            resolve(true);
+        };
+
+        actions.appendChild(okBtn);
+        modal.style.display = 'flex';
+        okBtn.focus();
+    });
+}
+
+function showGameConfirm(title, message, icon = '❓', yesText = 'Conferma', noText = 'Annulla') {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('custom-game-modal');
+        document.getElementById('modal-icon').textContent = icon;
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = `<p>${message}</p>`;
+
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+
+        const yesBtn = document.createElement('button');
+        yesBtn.className = 'btn-modal-primary';
+        yesBtn.textContent = yesText;
+        yesBtn.onclick = () => {
+            closeGameModal();
+            resolve(true);
+        };
+
+        const noBtn = document.createElement('button');
+        noBtn.className = 'btn-modal-danger';
+        noBtn.textContent = noText;
+        noBtn.onclick = () => {
+            closeGameModal();
+            resolve(false);
+        };
+
+        actions.appendChild(yesBtn);
+        actions.appendChild(noBtn);
+        modal.style.display = 'flex';
+        yesBtn.focus();
+    });
+}
+
+function showGamePrompt(title, message, options = {}) {
+    const {
+        icon = '✏️',
+        placeholder = '',
+        defaultValue = '',
+        inputType = 'text',
+        confirmText = 'Conferma',
+        cancelText = 'Annulla',
+        validate = null
+    } = options;
+
+    return new Promise((resolve) => {
+        const modal = document.getElementById('custom-game-modal');
+        document.getElementById('modal-icon').textContent = icon;
+        document.getElementById('modal-title').textContent = title;
+
+        const body = document.getElementById('modal-body');
+        body.innerHTML = `
+            <p>${message}</p>
+            <input type="${inputType}" id="modal-prompt-input" class="game-modal-input" placeholder="${placeholder}" value="${defaultValue}">
+            <div id="modal-prompt-error" class="game-modal-error"></div>
+        `;
+
+        const inputEl = document.getElementById('modal-prompt-input');
+        const errorEl = document.getElementById('modal-prompt-error');
+
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+
+        const submit = () => {
+            const val = inputEl.value.trim();
+            if (validate) {
+                const errMsg = validate(val);
+                if (errMsg) {
+                    errorEl.textContent = errMsg;
+                    return;
+                }
+            }
+            closeGameModal();
+            resolve(val);
+        };
+
+        const okBtn = document.createElement('button');
+        okBtn.className = 'btn-modal-primary';
+        okBtn.textContent = confirmText;
+        okBtn.onclick = submit;
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = 'btn-modal-secondary';
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => {
+            closeGameModal();
+            resolve(null);
+        };
+
+        inputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') submit();
+            if (e.key === 'Escape') cancelBtn.click();
+        });
+
+        actions.appendChild(okBtn);
+        actions.appendChild(cancelBtn);
+        modal.style.display = 'flex';
+        inputEl.focus();
+        inputEl.select();
+    });
+}
+
+/**
+ * Modale Carta Contratto & Dettagli Casella (Click sulle caselle del tabellone)
+ */
+function showSpaceDetailsModal(position) {
+    const space = boardSpaces[position];
+    const modal = document.getElementById('custom-game-modal');
+    const actions = document.getElementById('modal-actions');
+    actions.innerHTML = '';
+
+    if (!space) {
+        const specialDescriptions = {
+            0: { icon: '🏁', title: 'VIA!', desc: 'Ogni volta che passi o ti fermi sul VIA ritiri 200 € dalla Banca.' },
+            3: { icon: '🃏', title: 'A Sorte', desc: 'Pesca una carta dal mazzo "A Sorte": può portarti fortuna, imprevisti o spostamenti!' },
+            10: { icon: '🚗', title: 'Parcheggio Gratuito', desc: 'Area di sosta libera ad Agrigento. Nessun pedaggio da pagare.' },
+            13: { icon: '🃏', title: 'A Sorte', desc: 'Pesca una carta dal mazzo "A Sorte": può portarti fortuna, imprevisti o spostamenti!' },
+            18: { icon: '🃏', title: 'A Sorte', desc: 'Pesca una carta dal mazzo "A Sorte": può portarti fortuna, imprevisti o spostamenti!' },
+            20: { icon: '🚨', title: 'Vai in Prigione!', desc: 'Infrazione grave! Vieni trasferito direttamente all\'ex Carcere di San Vito senza passare dal VIA.' },
+            28: { icon: '🃏', title: 'A Sorte', desc: 'Pesca una carta dal mazzo "A Sorte": può portarti fortuna, imprevisti o spostamenti!' },
+            30: { icon: '⛓️', title: 'Prigione / Transito', desc: 'Se sei qui di passaggio non succede nulla. Se sei detenuto, puoi pagare 50 € di cauzione o tentare un doppio entro 3 turni.' },
+            38: { icon: '🃏', title: 'A Sorte', desc: 'Pesca una carta dal mazzo "A Sorte": può portarti fortuna, imprevisti o spostamenti!' }
+        };
+        const info = specialDescriptions[position] || { icon: '📍', title: `Casella #${position}`, desc: 'Casella del tabellone di Agrigentopoly.' };
+        showGameAlert(info.title, info.desc, info.icon, 'Chiudi');
+        return;
+    }
+
+    const colorMap = {
+        rosso: '#e74c3c', arancione: '#f39c12', azzurro: '#5dade2',
+        marrone: '#8b4513', viola: '#8e44ad', verde: '#27ae60',
+        giallo: '#d4ac0d', rosa: '#ec407a', stazioni: '#34495e', utenze: '#2980b9', cultura: '#16a085'
+    };
+    const headerColor = colorMap[space.group] || '#16a085';
+
+    const ownerObj = (space.owner !== null && players[space.owner]) ? players[space.owner] : null;
+    const ownerText = ownerObj
+        ? `${ownerObj.token} <strong>${ownerObj.name}</strong> ${space.mortgaged ? '<span style="color:#e74c3c;">(IPOTECATA)</span>' : ''}`
+        : '<span style="color:#27ae60; font-weight:bold;">Disponibile (Banca)</span>';
+
+    let rentTableHtml = '';
+
+    if (space.type === 'property') {
+        const hasSet = ownerObj && ownsColorSet(space.owner, space.group);
+        rentTableHtml = `
+            <div class="deed-row ${space.houses === 0 && !hasSet ? 'highlight' : ''}"><span>Rendita terreno base</span><span>${space.rent[0]} €</span></div>
+            <div class="deed-row ${space.houses === 0 && hasSet ? 'highlight' : ''}"><span>Con gruppo colore completo</span><span>${space.rent[0] * 2} €</span></div>
+            <div class="deed-row ${space.houses === 1 ? 'highlight' : ''}"><span>Con 1 Casa 🏠</span><span>${space.rent[1]} €</span></div>
+            <div class="deed-row ${space.houses === 2 ? 'highlight' : ''}"><span>Con 2 Case 🏠🏠</span><span>${space.rent[2]} €</span></div>
+            <div class="deed-row ${space.houses === 3 ? 'highlight' : ''}"><span>Con 3 Case 🏠🏠🏠</span><span>${space.rent[3]} €</span></div>
+            <div class="deed-row ${space.houses === 4 ? 'highlight' : ''}"><span>Con 4 Case 🏠🏠🏠🏠</span><span>${space.rent[4]} €</span></div>
+            <div class="deed-row ${space.houses === 5 ? 'highlight' : ''}"><span>Con ALBERGO 🏨</span><span>${space.rent[5]} €</span></div>
+        `;
+    } else if (space.type === 'transport') {
+        rentTableHtml = `
+            <div class="deed-row"><span>Con 1 Trasporto</span><span>25 €</span></div>
+            <div class="deed-row"><span>Con 2 Trasporti</span><span>50 €</span></div>
+            <div class="deed-row"><span>Con 3 Trasporti</span><span>100 €</span></div>
+            <div class="deed-row"><span>Con 4 Trasporti</span><span>200 €</span></div>
+        `;
+    } else if (space.type === 'utility') {
+        rentTableHtml = `
+            <div class="deed-row"><span>Con 1 Utenza (Luce o Acqua)</span><span>4 × Dadi €</span></div>
+            <div class="deed-row"><span>Con entrambe le Utenze</span><span>10 × Dadi €</span></div>
+        `;
+    } else if (space.type === 'special') {
+        rentTableHtml = `
+            <div class="deed-row"><span>Con 1 Sito Culturale</span><span>${space.rent[0]} €</span></div>
+            <div class="deed-row"><span>Con 2 Siti Culturali</span><span>${space.rent[1]} €</span></div>
+            <div class="deed-row"><span>Con tutti e 3 i Siti Culturali</span><span>${space.rent[2]} €</span></div>
+        `;
+    }
+
+    document.getElementById('modal-icon').textContent = '📜';
+    document.getElementById('modal-title').textContent = 'Contratto di Proprietà';
+
+    const body = document.getElementById('modal-body');
+    body.innerHTML = `
+        <div class="deed-card">
+            <div class="deed-header" style="background-color: ${headerColor};">
+                ${space.name}
+            </div>
+            <div class="deed-body">
+                ${rentTableHtml}
+                <div class="deed-footer-info">
+                    <div>💰 <strong>Prezzo Acquisto:</strong> ${space.price} €</div>
+                    ${space.housePrice ? `<div>🏗️ <strong>Costo 1 Casa / Albergo:</strong> ${space.housePrice} €</div>` : ''}
+                    <div>🔒 <strong>Valore Ipoteca:</strong> ${space.price / 2} € (Riscatto: ${Math.round((space.price / 2) * 1.1)} €)</div>
+                    <div>👑 <strong>Proprietario:</strong> ${ownerText}</div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    const isMyActiveTurn = space.owner !== null &&
+        space.owner === currentPlayerIndex &&
+        (!isOnline || myPlayerId === currentPlayerIndex);
+
+    if (isMyActiveTurn) {
+        if (space.type === 'property' && !space.mortgaged && space.houses < 5) {
+            const hasSet = ownsColorSet(currentPlayerIndex, space.group);
+            const uniform = canBuildUniformly(space.group, space.houses);
+            const canAfford = players[currentPlayerIndex].money >= space.housePrice;
+
+            const buildBtn = document.createElement('button');
+            buildBtn.className = 'btn-modal-primary';
+            buildBtn.textContent = space.houses === 4
+                ? `🏨 Costruisci Albergo (${space.housePrice} €)`
+                : `🏠 Costruisci Casa (${space.housePrice} €)`;
+
+            if (!hasSet || !uniform || !canAfford) {
+                buildBtn.disabled = true;
+                buildBtn.title = !hasSet ? 'Serve il set completo' : (!uniform ? 'Costruisci in modo uniforme' : 'Fondi insufficienti');
+            }
+
+            buildBtn.onclick = async () => {
+                closeGameModal();
+                await buildHouseOnSpace(currentPlayerIndex, position);
+                showSpaceDetailsModal(position);
+            };
+            actions.appendChild(buildBtn);
+        }
+
+        const manageBtn = document.createElement('button');
+        manageBtn.className = 'btn-modal-info';
+        manageBtn.textContent = '⚙️ Gestisci';
+        manageBtn.onclick = async () => {
+            closeGameModal();
+            await manageProperties(currentPlayerIndex);
+        };
+        actions.appendChild(manageBtn);
+    }
+
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'btn-modal-secondary';
+    closeBtn.textContent = 'Chiudi';
+    closeBtn.onclick = () => closeGameModal();
+    actions.appendChild(closeBtn);
+
+    modal.style.display = 'flex';
+}
+
+/**
+ * Modale per proporre uno Scambio (Trading) tra due giocatori
+ */
+function openTradeBuilder(proposerIndex) {
+    if (isOnline && proposerIndex !== myPlayerId) {
+        showGameAlert("Non è il tuo turno", "Puoi proporre scambi solo durante il tuo turno.", "⏳");
+        return;
+    }
+
+    const proposer = players[proposerIndex];
+    const opponents = players.filter(p => !p.isBankrupt && p.id !== proposerIndex);
+    if (opponents.length === 0) return;
+
+    const modal = document.getElementById('custom-game-modal');
+    document.getElementById('modal-icon').textContent = '🤝';
+    document.getElementById('modal-title').textContent = 'Proponi uno Scambio';
+
+    const body = document.getElementById('modal-body');
+    const opponentOptions = opponents.map(op => `<option value="${op.id}">${op.token} ${op.name} (${op.money} €)</option>`).join('');
+
+    body.innerHTML = `
+        <div style="text-align:left; font-size:0.88rem;">
+            <label style="font-weight:bold; color:#f1c40f; display:block; margin-bottom:4px;">Scambia con:</label>
+            <select id="trade-target-select" style="width:100%; padding:8px; border-radius:6px; margin-bottom:12px; font-weight:bold;">
+                ${opponentOptions}
+            </select>
+
+            <div style="background:#1a252f; padding:10px; border-radius:8px; margin-bottom:10px; border-left:3px solid #2ecc71;">
+                <div style="font-weight:bold; color:#2ecc71; margin-bottom:6px;">📤 Tu offri (${proposer.name}):</div>
+                <div id="trade-offer-props" style="max-height:95px; overflow-y:auto; margin-bottom:6px;"></div>
+                <input type="number" id="trade-offer-money" min="0" max="${proposer.money}" value="0" placeholder="Denaro offerto (€)" style="width:100%; padding:6px; border-radius:5px; border:1px solid #34495e; background:#2c3e50; color:#fff;">
+            </div>
+
+            <div style="background:#1a252f; padding:10px; border-radius:8px; border-left:3px solid #3498db;">
+                <div style="font-weight:bold; color:#3498db; margin-bottom:6px;">📥 Tu chiedi in cambio:</div>
+                <div id="trade-request-props" style="max-height:95px; overflow-y:auto; margin-bottom:6px;"></div>
+                <input type="number" id="trade-request-money" min="0" value="0" placeholder="Denaro richiesto (€)" style="width:100%; padding:6px; border-radius:5px; border:1px solid #34495e; background:#2c3e50; color:#fff;">
+            </div>
+            <div id="trade-error-msg" class="game-modal-error"></div>
+        </div>
+    `;
+
+    const targetSelect = document.getElementById('trade-target-select');
+    const offerPropsContainer = document.getElementById('trade-offer-props');
+    const requestPropsContainer = document.getElementById('trade-request-props');
+    const reqMoneyInput = document.getElementById('trade-request-money');
+
+    function renderPropCheckboxes(ownerId, container, inputName) {
+        const owned = Object.keys(boardSpaces).filter(pos => boardSpaces[pos].owner === ownerId);
+        if (owned.length === 0) {
+            container.innerHTML = '<div style="color:#7f8c8d; font-size:0.8rem; font-style:italic;">Nessuna proprietà</div>';
+            return;
+        }
+        container.innerHTML = owned.map(pos => {
+            const sp = boardSpaces[pos];
+            const hasHouses = sp.houses > 0;
+            return `
+                <label style="display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:0.82rem; opacity:${hasHouses ? '0.45' : '1'};">
+                    <input type="checkbox" name="${inputName}" value="${pos}" ${hasHouses ? 'disabled' : ''}>
+                    <span>${sp.name} (${sp.price} €) ${sp.mortgaged ? '🔒' : ''} ${hasHouses ? '🏠 (vendi case prima)' : ''}</span>
+                </label>
+            `;
+        }).join('');
+    }
+
+    function refreshLists() {
+        const targetId = parseInt(targetSelect.value);
+        renderPropCheckboxes(proposerIndex, offerPropsContainer, 'offerProp');
+        renderPropCheckboxes(targetId, requestPropsContainer, 'requestProp');
+        reqMoneyInput.max = players[targetId].money;
+    }
+
+    targetSelect.addEventListener('change', refreshLists);
+    refreshLists();
+
+    const actions = document.getElementById('modal-actions');
+    actions.innerHTML = '';
+
+    const sendBtn = document.createElement('button');
+    sendBtn.className = 'btn-modal-primary';
+    sendBtn.textContent = '📨 Invia Offerta';
+    sendBtn.onclick = async () => {
+        const targetId = parseInt(targetSelect.value);
+        const offerMoney = parseInt(document.getElementById('trade-offer-money').value) || 0;
+        const requestMoney = parseInt(document.getElementById('trade-request-money').value) || 0;
+        const offerProps = Array.from(document.querySelectorAll('input[name="offerProp"]:checked')).map(cb => parseInt(cb.value));
+        const requestProps = Array.from(document.querySelectorAll('input[name="requestProp"]:checked')).map(cb => parseInt(cb.value));
+
+        const errEl = document.getElementById('trade-error-msg');
+        if (offerMoney < 0 || requestMoney < 0) {
+            errEl.textContent = "Gli importi non possono essere negativi.";
+            return;
+        }
+        if (offerMoney > proposer.money) {
+            errEl.textContent = `Non hai abbastanza soldi (Max: ${proposer.money} €).`;
+            return;
+        }
+        if (requestMoney > players[targetId].money) {
+            errEl.textContent = `${players[targetId].name} ha solo ${players[targetId].money} €.`;
+            return;
+        }
+        if (offerMoney === 0 && requestMoney === 0 && offerProps.length === 0 && requestProps.length === 0) {
+            errEl.textContent = "Seleziona almeno una proprietà o un importo da scambiare!";
+            return;
+        }
+
+        closeGameModal();
+        const proposal = {
+            status: 'pending',
+            fromId: proposerIndex,
+            toId: targetId,
+            offerMoney: offerMoney,
+            requestMoney: requestMoney,
+            offerProps: offerProps,
+            requestProps: requestProps
+        };
+
+        if (isOnline) {
+            tradeData = proposal;
+            addGameLog(`🤝 ${proposer.name} propone uno scambio a ${players[targetId].name}...`);
+            await syncGameState();
+            await showGameAlert("Offerta Inviata", `In attesa che ${players[targetId].name} valuti la tua proposta...`, "📨");
+        } else {
+            await evaluateTradeProposal(proposal);
+        }
+    };
+
+    const cancelBtn = document.createElement('button');
+    cancelBtn.className = 'btn-modal-secondary';
+    cancelBtn.textContent = 'Annulla';
+    cancelBtn.onclick = () => closeGameModal();
+
+    actions.appendChild(sendBtn);
+    actions.appendChild(cancelBtn);
+    modal.style.display = 'flex';
+}
+
+async function evaluateTradeProposal(proposal) {
+    const fromP = players[proposal.fromId];
+    const toP = players[proposal.toId];
+
+    const offerPropNames = proposal.offerProps.map(pos => boardSpaces[pos].name).join(', ') || 'Nessuna';
+    const reqPropNames = proposal.requestProps.map(pos => boardSpaces[pos].name).join(', ') || 'Nessuna';
+
+    const summary = `${toP.name}, ${fromP.name} ti propone questo scambio:\n\n` +
+        `🎁 RICEVI:\n• Denaro: ${proposal.offerMoney} €\n• Proprietà: ${offerPropNames}\n\n` +
+        `📤 CEDI IN CAMBIO:\n• Denaro: ${proposal.requestMoney} €\n• Proprietà: ${reqPropNames}`;
+
+    const accepted = await showGameConfirm(
+        "Proposta di Scambio 🤝",
+        summary,
+        "🤝",
+        "✅ Accetta Scambio",
+        "❌ Rifiuta"
+    );
+
+    if (accepted) {
+        await executeTradeTransaction(proposal);
+        if (!isOnline) {
+            await showGameAlert("Scambio Concluso!", `Accordo raggiunto tra ${fromP.name} e ${toP.name}!`, "🎉");
+        }
+    } else {
+        addGameLog(`❌ ${toP.name} rifiuta lo scambio proposto da ${fromP.name}.`);
+        if (isOnline) {
+            tradeData = { ...proposal, status: 'rejected' };
+            await syncGameState();
+        } else {
+            await showGameAlert("Scambio Rifiutato", `${toP.name} ha rifiutato la proposta.`, "🚫");
+        }
+    }
+}
+
+async function executeTradeTransaction(proposal) {
+    const fromId = proposal.fromId;
+    const toId = proposal.toId;
+
+    if (isOnline && roomId && typeof executeAtomicTrade === 'function') {
+        await executeAtomicTrade(proposal);
+        return;
+    }
+
+    // Esecuzione Offline
+    players[fromId].money -= proposal.offerMoney;
+    players[toId].money += proposal.offerMoney;
+
+    players[toId].money -= proposal.requestMoney;
+    players[fromId].money += proposal.requestMoney;
+
+    proposal.offerProps.forEach(pos => {
+        boardSpaces[pos].owner = toId;
+        updateSpaceVisuals(pos);
+    });
+    proposal.requestProps.forEach(pos => {
+        boardSpaces[pos].owner = fromId;
+        updateSpaceVisuals(pos);
+    });
+
+    addGameLog(`🤝 Scambio completato tra ${players[fromId].name} e ${players[toId].name}!`);
+    updatePlayersUI();
+    saveGame();
+}
+
+function showAuctionModal(propertyName, currentBid, highestBidderName, bidderName, bidderMoney) {
+    return new Promise((resolve) => {
+        const modal = document.getElementById('custom-game-modal');
+        document.getElementById('modal-icon').textContent = '🔨';
+        document.getElementById('modal-title').textContent = `Asta: ${propertyName}`;
+
+        const minBid = currentBid + 1;
+        const body = document.getElementById('modal-body');
+        body.innerHTML = `
+            <div style="background:#1a252f; padding:10px; border-radius:8px; margin-bottom:10px;">
+                <div style="font-size:0.85rem; color:#bdc3c7;">Offerta attuale</div>
+                <div style="font-size:1.5rem; font-weight:900; color:#2ecc71;">${currentBid} €</div>
+                <div style="font-size:0.85rem; color:#f1c40f;">Miglior offerente: ${highestBidderName}</div>
+            </div>
+            <p style="font-size:0.9rem;">Tocca a <strong>${bidderName}</strong> (Saldo: <strong>${bidderMoney} €</strong>)</p>
+            <input type="number" id="auction-bid-input" class="game-modal-input" min="${minBid}" max="${bidderMoney}" value="${Math.min(currentBid + 10, bidderMoney)}" placeholder="La tua offerta...">
+            <div class="quick-bid-row">
+                <button type="button" id="btn-bid-10">+10 €</button>
+                <button type="button" id="btn-bid-50">+50 €</button>
+                <button type="button" id="btn-bid-100">+100 €</button>
+            </div>
+            <div id="auction-bid-error" class="game-modal-error"></div>
+        `;
+
+        const inputEl = document.getElementById('auction-bid-input');
+        const errorEl = document.getElementById('auction-bid-error');
+
+        document.getElementById('btn-bid-10').onclick = () => {
+            inputEl.value = Math.min((parseInt(inputEl.value) || currentBid) + 10, bidderMoney);
+        };
+        document.getElementById('btn-bid-50').onclick = () => {
+            inputEl.value = Math.min((parseInt(inputEl.value) || currentBid) + 50, bidderMoney);
+        };
+        document.getElementById('btn-bid-100').onclick = () => {
+            inputEl.value = Math.min((parseInt(inputEl.value) || currentBid) + 100, bidderMoney);
+        };
+
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+
+        const bidBtn = document.createElement('button');
+        bidBtn.className = 'btn-modal-primary';
+        bidBtn.textContent = '💰 Rilancia';
+        bidBtn.onclick = () => {
+            const val = parseInt(inputEl.value);
+            if (isNaN(val) || val <= currentBid) {
+                errorEl.textContent = `Devi offrire più di ${currentBid} €!`;
+                return;
+            }
+            if (val > bidderMoney) {
+                errorEl.textContent = `Fondi insufficienti! Hai solo ${bidderMoney} €.`;
+                return;
+            }
+            closeGameModal();
+            resolve({ action: 'bid', amount: val });
+        };
+
+        const passBtn = document.createElement('button');
+        passBtn.className = 'btn-modal-secondary';
+        passBtn.textContent = '⏭️ Passa';
+        passBtn.onclick = () => {
+            closeGameModal();
+            resolve({ action: 'pass' });
+        };
+
+        const quitBtn = document.createElement('button');
+        quitBtn.className = 'btn-modal-danger';
+        quitBtn.textContent = '🚪 Ritirati';
+        quitBtn.onclick = () => {
+            closeGameModal();
+            resolve({ action: 'quit' });
+        };
+
+        actions.appendChild(bidBtn);
+        actions.appendChild(passBtn);
+        actions.appendChild(quitBtn);
+        modal.style.display = 'flex';
+    });
+}
+
+function showPropertyManagerModal(playerIndex) {
+    return new Promise((resolve) => {
+        const p = players[playerIndex];
+        const ownedPositions = Object.keys(boardSpaces).filter(pos => boardSpaces[pos].owner === playerIndex);
+
+        if (ownedPositions.length === 0) {
+            showGameAlert("Portafoglio Vuoto", "Non possiedi alcuna proprietà da gestire.", "🏚️").then(() => resolve());
+            return;
+        }
+
+        const colorMap = {
+            rosso: '#e74c3c', arancione: '#f39c12', azzurro: '#5dade2',
+            marrone: '#8b4513', viola: '#8e44ad', verde: '#27ae60',
+            giallo: '#f1c40f', rosa: '#ec407a', stazioni: '#7f8c8d', utenze: '#3498db', cultura: '#16a085'
+        };
+
+        const modal = document.getElementById('custom-game-modal');
+        document.getElementById('modal-icon').textContent = '🏘️';
+        document.getElementById('modal-title').textContent = `Patrimonio di ${p.name} (${p.money} €)`;
+
+        const body = document.getElementById('modal-body');
+        const listContainer = document.createElement('div');
+        listContainer.className = 'prop-manager-list';
+
+        ownedPositions.forEach(posStr => {
+            const pos = parseInt(posStr);
+            const space = boardSpaces[pos];
+            const dotColor = colorMap[space.group] || '#95a5a6';
+
+            const item = document.createElement('div');
+            item.className = 'prop-manager-item';
+
+            const statusText = space.mortgaged
+                ? '🔒 IPOTECATA'
+                : (space.type === 'property' ? (space.houses === 5 ? '🏨 1 Albergo' : `🏠 ${space.houses || 0} Case`) : 'Attiva');
+
+            item.innerHTML = `
+                <div class="prop-manager-header">
+                    <span><span class="prop-color-dot" style="background:${dotColor};"></span>${space.name}</span>
+                    <span style="font-size:0.8rem; color:#f1c40f;">${statusText}</span>
+                </div>
+                <div class="prop-manager-meta">Valore: ${space.price} € | Ipoteca: ${space.price / 2} €</div>
+            `;
+
+            const btnRow = document.createElement('div');
+            btnRow.className = 'prop-manager-btns';
+
+            const btnMortgage = document.createElement('button');
+            btnMortgage.className = space.mortgaged ? 'btn-modal-primary' : 'btn-modal-warning';
+            btnMortgage.textContent = space.mortgaged
+                ? `🔓 Riscatta (${Math.round((space.price / 2) * 1.1)} €)`
+                : `🔒 Ipoteca (+${space.price / 2} €)`;
+            btnMortgage.onclick = async () => {
+                closeGameModal();
+                await toggleMortgage(playerIndex, pos);
+                await showPropertyManagerModal(playerIndex);
+                resolve();
+            };
+            btnRow.appendChild(btnMortgage);
+
+            if (space.type === 'property' && space.houses > 0) {
+                const btnSellHouse = document.createElement('button');
+                btnSellHouse.className = 'btn-modal-danger';
+                btnSellHouse.textContent = `🏚️ Vendi Casa (+${space.housePrice / 2} €)`;
+                btnSellHouse.onclick = async () => {
+                    closeGameModal();
+                    await sellHouse(playerIndex, pos);
+                    await showPropertyManagerModal(playerIndex);
+                    resolve();
+                };
+                btnRow.appendChild(btnSellHouse);
+            }
+
+            const btnAuction = document.createElement('button');
+            btnAuction.className = 'btn-modal-info';
+            btnAuction.textContent = '🔨 Asta';
+            btnAuction.onclick = async () => {
+                closeGameModal();
+                await startPlayerAuction(playerIndex, pos);
+                resolve();
+            };
+            btnRow.appendChild(btnAuction);
+
+            item.appendChild(btnRow);
+            listContainer.appendChild(item);
+        });
+
+        body.innerHTML = '';
+        body.appendChild(listContainer);
+
+        const actions = document.getElementById('modal-actions');
+        actions.innerHTML = '';
+
+        const closeBtn = document.createElement('button');
+        closeBtn.className = 'btn-modal-secondary';
+        closeBtn.textContent = 'Chiudi';
+        closeBtn.onclick = () => {
+            closeGameModal();
+            resolve();
+        };
+
+        actions.appendChild(closeBtn);
+        modal.style.display = 'flex';
+    });
+}
+</file>
+
+<file path="agrigentopoly.html">
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrigentopoly</title>
+    <link rel="icon" href="assets/images/agrigentopoly.png" type="image/png">
+    <link rel="stylesheet" href="assets/styles/style.css">
+
+</head>
+<body>
+
+    <a href="../../index.html" class="btn-home">⬅ Torna alla Home</a>
+
+    <!-- MODALE UNIVERSALE DEL GIOCO -->
+    <div id="custom-game-modal" class="game-modal-overlay" style="display: none;">
+        <div class="game-modal-box">
+            <div id="modal-icon" class="game-modal-icon">🎲</div>
+            <h3 id="modal-title" class="game-modal-title">Titolo</h3>
+            <div id="modal-body" class="game-modal-body"></div>
+            <div id="modal-actions" class="game-modal-actions"></div>
+        </div>
+    </div>
+
+    <div id="setup-screen" class="modal-overlay fade-transition">
+        <div class="setup-box"> 
+
+            <h2 style="font-size: 1.8rem; margin-bottom: 5px;">Benvenuto ad Agrigento</h2> 
+            <p style="margin-bottom: 20px; color: #bdc3c7; font-size: 0.95rem;">Imposta il tuo personaggio e inizia a giocare!</p>
+            
+            <div id="setup-message" class="setup-message" style="display: none;"></div>
+
+            <div class="setup-section" id="step-1-container">
+                <div class="section-badge">1</div>
+                <div class="section-content">
+                    <h4>Chi sei?</h4>
+                    <div class="add-player-form" style="margin: 10px 0 0 0;">
+                        <input type="text" id="playerName" placeholder="Il tuo nome..." maxlength="10" autofocus>
+                        <select id="playerToken">
+                            <option value="🟠">🟠 L'Arancina</option>
+                            <option value="🐐">🐐 Capra Girgentana</option>
+                            <option value="🏺">🏺 La Quartara</option>
+                            <option value="🏛️">🏛️ Il Telamone</option>
+                            <option value="🌸">🌸 Mandorlo in Fiore</option>
+                            <option value="🌵">🌵 Fico d'India</option>
+                            <option value="🍧">🍧 La Granita</option>
+                            <option value="🎭">🎭 Maschera di Pirandello</option>
+                            <option value="🛺">🛺 La Lapa</option>
+                            <option value="🍋">🍋 Il Limone</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-section" id="step-2-container">
+                <div class="section-badge">2</div>
+                <div class="section-content">
+                    <h4>Come vuoi giocare?</h4>
+                    
+                    <div class="mode-cards">
+                        <div class="mode-card" id="local-buttons-container">
+                            <h5 style="color: #f39c12;">👥 Sullo stesso schermo</h5>
+                            <p>Passatevi il telefono ad ogni turno. Aggiungi tutti i giocatori alla lista, poi avvia.</p>
+                            <div style="display: flex; gap: 5px; margin-top: 10px;">
+                                <button onclick="addPlayer()" id="btn-add-local" style="background-color: #34495e; padding: 8px; font-size: 0.85rem;" disabled>➕ Aggiungi al tavolo</button>
+                                <button id="btn-start" onclick="startGame()" disabled style="background-color: #27ae60; padding: 8px; font-size: 0.85rem;">🎲 Inizia Partita!</button>
+                            </div>
+                        </div>
+
+                        <div class="mode-card" id="online-creation-container">
+                            <h5 style="color: #3498db;">🌐 Multiplayer Online</h5>
+                            <p>Ognuno dal proprio schermo. Crea una stanza per invitare gli amici o inserisci un codice.</p>
+                            <button onclick="creaStanza()" id="btn-create-room" style="background-color: #2980b9; margin-bottom: 8px; padding: 8px; font-size: 0.9rem;" disabled>✨ Crea Nuova Stanza</button>
+                            
+                            <div style="display: flex; gap: 5px;">
+                                <input type="text" id="roomCode" placeholder="Es. ABCD1..." style="padding: 8px; border-radius: 5px; border: none; flex: 1; text-transform: uppercase; font-size: 0.85rem;">
+                                <button onclick="uniscitiStanza()" id="btn-join-room" style="background-color: #27ae60; width: auto; padding: 8px 15px; font-size: 0.9rem;" disabled>🚀 Unisciti</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="online-lobby-status" class="fade-transition hidden-start" style="display: none; margin-top: 10px; background: #1a252f; padding: 15px; border-radius: 8px; border: 2px solid #2980b9;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; background: #2c3e50; padding: 10px 15px; border-radius: 5px;">
+                    <span style="color: #bdc3c7; font-size: 0.9rem;">Codice Stanza:<br><span id="online-room-id-display" style="letter-spacing: 2px; color: #2ecc71; font-weight: 900; font-size: 1.3rem;">-</span></span>
+                    <button id="btn-copy-code" onclick="copiaCodice()" class="btn-icon">📋 Copia</button>
+                </div>
+                
+                <h5 style="text-align: left; color: #f1c40f; margin-bottom: 8px;">Giocatori connessi:</h5>
+                <ul id="players-list-setup"></ul>
+                
+                <button id="btn-start-online" onclick="avviaPartitaOnline()" style="background-color: #e67e22; display: none; margin-top: 15px; padding: 12px; font-size: 1.1rem;">▶ Avvia la Partita! 🚀</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="main-container" id="game-ui" style="display: none;">
+        <div class="board" id="board">
+            <div class="space corner corner-via" id="space-0" style="grid-column: 1; grid-row: 1;">
+                <div style="font-size: 1.5rem; font-weight: 900; color: #c0392b;">VIA!</div>
+                <div style="font-size: 0.6rem;">Ritiri 200 €</div>
+                <div class="tokens-container"></div>
+            </div>
+
+            <div class="space" style="grid-column: 1; grid-row: 2;" id="space-1">
+                <div class="color-bar" style="background-color: var(--red);"></div><div class="name">Porta di Ponte</div><div class="price">200 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 3;" id="space-2">
+                <div class="color-bar" style="background-color: var(--red);"></div><div class="name">Via Atenea</div><div class="price">180 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 4;" id="space-3">
+                <div class="name" style="color: #8e44ad;">A Sorte</div><div class="icon">🃏</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 5;" id="space-4">
+                <div class="color-bar" style="background-color: var(--red);"></div><div class="name">Fiumenaro</div><div class="price">180 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 6;" id="space-5">
+                <div class="name">Stazione Centrale</div><div class="icon">🚂</div><div class="price">200 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 7;" id="space-6">
+                <div class="color-bar" style="background-color: var(--orange);"></div><div class="name">Spinasanta</div><div class="price">160 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 8;" id="space-7">
+                <div class="color-bar" style="background-color: var(--orange);"></div><div class="name">La Loggia</div><div class="price">140 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 9;" id="space-8">
+                <div class="name">ENOL Luce</div><div class="icon">💡</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 1; grid-row: 10;" id="space-9">
+                <div class="color-bar" style="background-color: var(--orange);"></div><div class="name">Fontanelle</div><div class="price">140 €</div><div class="tokens-container"></div>
+            </div>
+
+            <div class="space corner corner-parcheggio" id="space-10" style="grid-column: 1; grid-row: 11;">
+                <div style="font-size: 0.75rem; color: #27ae60;">PARCHEGGIO</div><div style="font-size: 1.2rem;">🚗</div><div class="tokens-container"></div>
+            </div>
+
+            <div class="space" style="grid-column: 2; grid-row: 11;" id="space-11">
+                <div class="color-bar top-side" style="background-color: var(--lightblue);"></div><div class="name">Villaggio Peruzzo</div><div class="price">120 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 3; grid-row: 11;" id="space-12">
+                <div class="color-bar top-side" style="background-color: var(--lightblue);"></div><div class="name">San Leone</div><div class="price">100 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 4; grid-row: 11;" id="space-13">
+                <div class="name" style="color: #8e44ad;">A Sorte</div><div class="icon">🃏</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 5; grid-row: 11;" id="space-14">
+                <div class="color-bar top-side" style="background-color: var(--lightblue);"></div><div class="name">Maddalusa</div><div class="price">100 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 6; grid-row: 11;" id="space-15">
+                <div class="name">BuSSAIA</div><div class="icon">🚌</div><div class="price">200 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 7; grid-row: 11;" id="space-16">
+                <div class="name">Pietro Grifo</div><div class="icon">🏛️</div><div class="special-badge">ENTE PARCO</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 8; grid-row: 11;" id="space-17">
+                <div class="color-bar top-side" style="background-color: var(--brown);"></div><div class="name">Monserrato</div><div class="price">60 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 9; grid-row: 11;" id="space-18">
+                <div class="name" style="color: #8e44ad;">A Sorte</div><div class="icon">🃏</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 10; grid-row: 11;" id="space-19">
+                <div class="color-bar top-side" style="background-color: var(--brown);"></div><div class="name">Villaseta</div><div class="price">60 €</div><div class="tokens-container"></div>
+            </div>
+
+            <div class="space corner corner-vai-prigione" id="space-20" style="grid-column: 11; grid-row: 11;">
+                <div style="color: #d35400; font-weight: 900; font-size: 0.8rem;">VAI IN PRIGIONE</div><div style="font-size: 1.3rem;">🚨</div><div class="tokens-container"></div>
+            </div>
+
+            <div class="space" style="grid-column: 11; grid-row: 10;" id="space-21">
+                <div class="color-bar" style="background-color: var(--purple);"></div><div class="name">Rupe Atenea</div><div class="price">400 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 9;" id="space-22">
+                <div class="name">Kolymbethra</div><div class="special-badge" style="background:#27ae60;">GESTIONE FAI</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 8;" id="space-23">
+                <div class="color-bar" style="background-color: var(--purple);"></div><div class="name">Viale Della Vittoria</div><div class="price">350 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 7;" id="space-24">
+                <div class="name">Valle Templi</div><div class="special-badge">ENTE PARCO</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 6;" id="space-25">
+                <div class="name">Rotatoria degli Scrittori</div><div class="price">200 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 5;" id="space-26">
+                <div class="color-bar" style="background-color: var(--green);"></div><div class="name">Zingarello</div><div class="price">320 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 4;" id="space-27">
+                <div class="color-bar" style="background-color: var(--green);"></div><div class="name">Cannatello</div><div class="price">300 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 3;" id="space-28">
+                <div class="name" style="color: #8e44ad;">A Sorte</div><div class="icon">🃏</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 11; grid-row: 2;" id="space-29">
+                <div class="color-bar" style="background-color: var(--green);"></div><div class="name">Villaggio Mosè</div><div class="price">300 €</div><div class="tokens-container"></div>
+            </div>
+
+            <div class="space corner corner-prigione" id="space-30" style="grid-column: 11; grid-row: 1;">
+                <div style="color: #7f8c8d; font-weight: bold; font-size: 0.75rem;">TRANSITO</div>
+                <div style="font-size: 1rem; color: #c0392b; font-weight: 900;">PRIGIONE</div>
+                <div class="tokens-container"></div>
+            </div>
+
+            <div class="space" style="grid-column: 10; grid-row: 1;" id="space-31">
+                <div class="color-bar top-side" style="background-color: var(--yellow);"></div><div class="name">Contrada Caos</div><div class="price">280 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 9; grid-row: 1;" id="space-32">
+                <div class="name">A.I.C.O.</div><div class="icon">💧</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 8; grid-row: 1;" id="space-33">
+                <div class="color-bar top-side" style="background-color: var(--yellow);"></div><div class="name">Giardina Gallotti</div><div class="price">260 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 7; grid-row: 1;" id="space-34">
+                <div class="color-bar top-side" style="background-color: var(--yellow);"></div><div class="name">Montaperto</div><div class="price">260 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 6; grid-row: 1;" id="space-35">
+                <div class="name">Ponte Morandi</div><div class="icon">🛣️</div><div class="price">200 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 5; grid-row: 1;" id="space-36">
+                <div class="color-bar top-side" style="background-color: var(--pink);"></div><div class="name">Duomo (Colle di Girgenti)</div><div class="price">240 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 4; grid-row: 1;" id="space-37">
+                <div class="color-bar top-side" style="background-color: var(--pink);"></div><div class="name">San Michele</div><div class="price">220 €</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 3; grid-row: 1;" id="space-38">
+                <div class="name" style="color: #8e44ad;">A Sorte</div><div class="icon">🃏</div><div class="tokens-container"></div>
+            </div>
+            <div class="space" style="grid-column: 2; grid-row: 1;" id="space-39">
+                <div class="color-bar top-side" style="background-color: var(--pink);"></div><div class="name">Rabato</div><div class="price">220 €</div><div class="tokens-container"></div>
+            </div>
+
+            <!-- Centro tabellone -->
+            <div class="center-board">
+                <img src="assets/images/tabellone.png" alt="Tabellone Agrigentopoly" class="center-logo">
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="panel-section" id="players-list-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h3 style="margin-bottom:0;">👥 Turno e Finanze</h3>
+                    <button onclick="resetAndReloadGame()" style="width:auto; padding:4px 8px; font-size:0.72rem; background-color:#7f8c8d;">🚪 Nuova Partita</button>
+                </div>
+                <div id="active-players-container"></div>
+            </div>
+            <div class="panel-section">
+                <h3 id="turn-indicator">Lancio Dadi</h3>
+                <div class="dice-container">
+                    <div class="die" id="dice1">1</div>
+                    <div class="die" id="dice2">1</div>
+                </div>
+                <button id="btn-roll" onclick="rollDice()">Lancia i Dadi!</button>
+                <button id="btn-next" onclick="endTurn()" style="display:none; background-color: #34495e; margin-top:5px;">Passa il Turno</button>
+                <p id="dice-result" style="text-align:center; margin-top:10px; font-weight:bold; color:#f1c40f;"></p>
+            </div>
+            <div class="panel-section">
+                <div class="card-display" id="card-box">
+                    <div style="color:#7f8c8d; font-style:italic;">Il mazzo si attiva da solo quando passi sulle caselle!</div>
+                </div>
+            </div>
+            <div class="panel-section" id="event-log-panel">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h3 style="margin-bottom:0;">📜 Cronologia Eventi</h3>
+                    <span style="font-size:0.72rem; color:#bdc3c7;">Clicca una casella per i dettagli</span>
+                </div>
+                <div id="game-log-list" class="game-log-list">
+                    <div class="game-log-item" style="color:#7f8c8d; font-style:italic;">Nessun evento registrato...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
+
+    <script src="../../firebase-config.js"></script>
+    <script src="js/data/cards-db.js"></script>
+    <script src="js/core/globals.js"></script>
+    <script src="js/ui/modal-ui.js"></script>
+    <script src="js/data/board-spaces.js"></script>
+    <script src="js/core/setup.js"></script>
+    <script src="js/ui/board-ui.js"></script>
+    <script src="js/engine/movement.js"></script>
+    <script src="js/engine/gameplay-actions.js"></script>
+
+    <script src="js/economy/management.js"></script>
+    <script src="js/economy/auctions.js"></script>
+    <script src="js/economy/utils.js"></script>
+
+    <script src="js/multiplayer/setup.js"></script>
+    <script src="js/multiplayer/sync.js"></script>
+    <script src="js/multiplayer/events.js"></script>
+    <script src="js/multiplayer/listener.js"></script>
+
+    <script src="../../anti-inspect.js"></script>
+
+</body>
+</html>
+</file>
+
+<file path="README.md">
+# 🏛️ Agrigentopoly 🎲
+
+Benvenuti ad **Agrigentopoly**, un'edizione digitale, interattiva e multiplayer del classico gioco da tavolo Monopoly, interamente ambientata nella magnifica città di Agrigento e dintorni!
+
+Compra terreni in Via Atenea, gestisci la turnazione idrica con A.I.C.A., passeggia per San Leone e spera di non finire bloccato nel traffico del Villaggio Mosè. Scegli la tua pedina (L'Arancina, la Capra Girgentana, Il Telamone o La Quartara) e diventa il padrone assoluto della città!
+
+## ✨ Caratteristiche Principali
+
+* 🌍 **Multiplayer Ibrido:** Gioca in locale (passandovi il dispositivo) oppure **Online in tempo reale** sfruttando stanze private con codici di accesso.
+* ⚖️ **Motore di Gioco Fedele:** Regole classiche implementate con precisione, tra cui:
+  * Costruzione uniforme di Case e Alberghi.
+  * Calcolo dinamico degli affitti (raddoppiati per colore completo, variabili in base alle utenze e alle stazioni).
+  * Sistema di Ipoteca e Riscatto con interessi.
+  * Prigione, cauzioni e meccaniche del lancio doppio.
+  * Gestione completa della Bancarotta e trasferimento dei beni al creditore.
+* 🔨 **Aste a Turni Continui (Real-Time):** Un potente sistema di aste asincrone appositamente studiato per il multiplayer online. I giocatori rilanciano a turno, possono "Passare" temporaneamente o scrivere "ESCI" per ritirarsi definitivamente. L'asta finisce solo quando tutti gli altri si arrendono, garantendo alta tensione e strategia!
+* 🃏 **Carte Personalizzate:** Database di Probabilità e Imprevisti strutturato ad oggetti (senza rischio di disallineamento) e interamente riscritto con lore agrigentina (multe sul Viadotto Akragas, la domenica di San Calogero, sagre del mandorlo ecc.).
+
+## 🛠️ Tecnologie Utilizzate
+
+* **Frontend:** HTML5, CSS3, JavaScript (Vanilla ES6+). Nessun framework pesante, garanzia di estrema leggerezza, velocità e manipolazione diretta del DOM.
+* **Backend / Database:** [Firebase Firestore](https://firebase.google.com/) per il database in tempo reale, la sincronizzazione dello stato di gioco tra i client e la gestione della concorrenza (race conditions).
+
+## 📂 Struttura del Codice (Architettura Modulare Estesa)
+
+Il codice JavaScript è stato accuratamente diviso in micro-moduli per garantire la massima manutenibilità, separando la logica di gioco dal motore di rete:
+agrigentopoly/
+├── agrigentopoly.html
+├── README.md
+├── assets/
+│   ├── images/
+│   │   ├── agrigentopoly.png
+│   │   └── tabellone.png
+│   └── styles/
+│       └── style.css
+└── js/
+    ├── core/
+    │   ├── globals.js
+    │   └── setup.js
+    ├── data/
+    │   ├── board-spaces.js
+    │   └── cards-db.js
+    ├── engine/
+    │   ├── movement.js
+    │   └── gameplay-actions.js
+    ├── economy/
+    │   ├── management.js
+    │   ├── auctions.js
+    │   └── utils.js
+    ├── multiplayer/
+    │   ├── setup.js
+    │   ├── sync.js
+    │   ├── listener.js
+    │   └── events.js
+    └── ui/
+        ├── board-ui.js
+        └── modal-ui.js
+
+**Core & Setup**
+* `1-globals.js` - Dichiarazione delle variabili di stato globali e di sessione online.
+* `2-database.js` - Configurazione del tabellone (proprietà, prezzi, affitti, costi di costruzione).
+* `cards-db.js` - Database a oggetti contenente i testi e le logiche delle carte Probabilità e Imprevisti.
+* `3-setup.js` - Inizializzazione della partita, aggiunta dei giocatori e scelta delle pedine.
+
+**Motore di Gioco (Gameplay)**
+* `4-ui.js` - Rendering dinamico del tabellone, dei badge proprietario e delle schede giocatore.
+* `5-movement.js` - Logica del lancio dei dadi, gestione dei turni, prigione e movimento.
+* `6-gameplay-actions.js` - Pesca delle carte, trigger degli eventi sulle caselle e pagamenti automatici.
+
+**Economia & Mercato (Moduli 7)**
+* `7a-economy-management.js` - Menu interattivo del giocatore: ipoteche, riscatti e vendita di case.
+* `7b-economy-auctions.js` - Inizializzazione e cicli del motore delle aste (sia per le proprietà della Banca che tra giocatori).
+* `7c-economy-utils.js` - Funzioni matematiche e di controllo (calcolo affitti dinamici, check sui monopoli, sistema di bancarotta).
+
+**Networking & Multiplayer (Moduli 8)**
+* `8a-multiplayer-setup.js` - Creazione delle stanze online, generazione codici univoci e join degli ospiti.
+* `8b-multiplayer-sync.js` - Sistema di invio (Push) dello stato locale verso il cloud di Firebase.
+* `8c-multiplayer-listener.js` - Il listener (`onSnapshot`) che ascolta passivamente il server e aggiorna l'UI in tempo reale.
+* `8d-multiplayer-events.js` - Gestore degli eventi asincroni complessi (es. apertura dei popup d'asta sul client a cui tocca rilanciare).
+
+## 🚀 Installazione e Avvio
+
+1. **Clona la repository:**
+   ```bash
+   git clone [https://github.com/tuo-username/agrigentopoly.git](https://github.com/tuo-username/agrigentopoly.git)
+</file>
+
+</files>
